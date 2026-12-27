@@ -58,8 +58,8 @@ function Console({ onRestart }: { onRestart: () => void }) {
   </group>
 }
 
-function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken }: {
-  active:boolean; setLiveRun:(r:Run)=>void; echoRun:Run; setEchoPose:(p:Pose|null)=>void; restartToken:number
+function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken, setMapPosition }: {
+  active:boolean; setLiveRun:(r:Run)=>void; echoRun:Run; setEchoPose:(p:Pose|null)=>void; restartToken:number; setMapPosition:(p:{x:number;z:number})=>void
 }) {
   const {camera}=useThree()
   const keys=useRef<Record<string,boolean>>({})
@@ -106,7 +106,7 @@ function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken }: {
     if(camera.position.y<=floor){camera.position.y=floor;vy.current=0;wasGrounded.current=true}else wasGrounded.current=false
     camera.rotation.order='YXZ';camera.rotation.set(pitch.current,yaw.current,0)
     elapsed.current+=dt;sample.current+=dt
-    if(sample.current>=.05){sample.current=0;const p:Pose={t:elapsed.current-runStart.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
+    if(sample.current>=.05){sample.current=0;setMapPosition({x:camera.position.x,z:camera.position.z});const p:Pose={t:elapsed.current-runStart.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
     if(echoRef.current.length>1){
       const duration=echoRef.current[echoRef.current.length-1].t
       echoTime.current=Math.min(echoTime.current+dt,duration)
@@ -125,6 +125,7 @@ export default function App(){
   const [liveRun,setLiveRun]=useState<Run>([])
   const [echoRun,setEchoRun]=useState<Run>([])
   const [echoPose,setEchoPose]=useState<Pose|null>(null)
+  const [mapPosition,setMapPosition]=useState({x:0,z:1.9})
   const [message,setMessage]=useState('The room is quiet. Something here remembers you.')
   const [help,setHelp]=useState(false)
   const [restartToken,setRestartToken]=useState(0)
@@ -142,7 +143,7 @@ export default function App(){
   return <main className="game-shell">
     <Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]} onPointerDown={() => { if(active && document.pointerLockElement!==document.querySelector('canvas')) document.querySelector('canvas')?.requestPointerLock() }}>
       <World/><Echo pose={echoPose}/><Console onRestart={restart}/>
-      <Player active={active} setLiveRun={setLiveRun} echoRun={echoRun} setEchoPose={setEchoPose} restartToken={restartToken}/>
+      <Player active={active} setLiveRun={setLiveRun} echoRun={echoRun} setEchoPose={setEchoPose} restartToken={restartToken} setMapPosition={setMapPosition}/>
     </Canvas>
     {!active&&<section className="title-screen">
       <div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY</div>
@@ -155,7 +156,7 @@ export default function App(){
       <div className="crosshair"><i/></div>
       <div className="mini-map" aria-label="Room map">
         <div className="map-label">ROOM MAP</div>
-        <div className="map-room"><span className="map-ledge">RAISED LEDGE</span><span className="map-console">CONSOLE</span><span className="map-player"/></div>
+        <div className="map-room"><span className="map-ledge">RAISED LEDGE</span><span className="map-console">CONSOLE</span><span className="map-player" style={{left:`${((mapPosition.x+6)/12)*100}%`,top:`${((7-mapPosition.z)/14)*100}%`}}/></div>
       </div>
       <div className="hud-top"><span>CHAPTER 01</span><span>THE ROOM</span></div>
       <div className="echo-status"><span className={echoRun.length?'status-light active':'status-light'}/>{echoRun.length?'ECHO PRESENT':'NO ECHO'}</div>
