@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
+import {useCallback,useEffect,useRef,useState} from 'react'
 import {Canvas,useFrame,useThree} from '@react-three/fiber'
 import {Stars} from '@react-three/drei'
 import * as THREE from 'three'
