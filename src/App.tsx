@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { PointerLockControls, Stars } from '@react-three/drei'
+import { Stars } from '@react-three/drei'
 import * as THREE from 'three'
 
 type Pose = { t: number; x: number; y: number; z: number; yaw: number; pitch: number }
@@ -63,7 +63,7 @@ function Player({ active, liveRun, setLiveRun, echoRun, setEchoPose, setMessage,
 }) {
   const {camera}=useThree()
   const keys=useRef<Record<string,boolean>>({})
-  const yaw=useRef(0), pitch=useRef(0), vy=useRef(0), elapsed=useRef(0), sample=useRef(0)
+  const yaw=useRef(0), pitch=useRef(0), vy=useRef(0), elapsed=useRef(0), runStart=useRef(0), sample=useRef(0)
   const runRef=useRef<Run>([])
   const echoRef=useRef(echoRun)
   const echoTime=useRef(0)
@@ -71,7 +71,7 @@ function Player({ active, liveRun, setLiveRun, echoRun, setEchoPose, setMessage,
   const wasGrounded=useRef(true)
   useEffect(()=>{camera.position.set(0,1.65,1.9)},[camera])
   useEffect(()=>{runRef.current=liveRun},[liveRun])
-  useEffect(()=>{echoRef.current=echoRun;echoTime.current=0;echoPoseRef.current=null},[echoRun,restartToken])
+  useEffect(()=>{echoRef.current=echoRun;echoTime.current=0;echoPoseRef.current=null;runStart.current=elapsed.current},[echoRun,restartToken])
   useEffect(()=>{
     const down=(e:KeyboardEvent)=>{keys.current[e.code]=true;if(e.code==='Space')e.preventDefault()}
     const up=(e:KeyboardEvent)=>{keys.current[e.code]=false}
@@ -100,7 +100,7 @@ function Player({ active, liveRun, setLiveRun, echoRun, setEchoPose, setMessage,
     if(camera.position.y<=floor){camera.position.y=floor;vy.current=0;wasGrounded.current=true}else wasGrounded.current=false
     camera.rotation.order='YXZ';camera.rotation.set(pitch.current,yaw.current,0)
     elapsed.current+=dt;sample.current+=dt
-    if(sample.current>=.05){sample.current=0;const p:Pose={t:elapsed.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
+    if(sample.current>=.05){sample.current=0;const p:Pose={t:elapsed.current-runStart.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
     if(echoRef.current.length>1){
       const duration=echoRef.current[echoRef.current.length-1].t
       echoTime.current=Math.min(echoTime.current+dt,duration)
@@ -132,7 +132,7 @@ export default function App(){
     const key=(e:KeyboardEvent)=>{if(e.code==='KeyR'&&active)restart()}
     window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)
   },[active,restart])
-  const enter=()=>{setActive(true);setMessage('Explore the room. Your movements are being remembered.')}
+  const enter=()=>{document.querySelector('canvas')?.requestPointerLock();setActive(true);setMessage('Explore the room. Your movements are being remembered.')}
   return <main className="game-shell">
     <Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]}>
       <World/><Echo pose={echoPose}/><Console onRestart={restart}/>
