@@ -1,168 +1,74 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Stars } from '@react-three/drei'
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
+import {Canvas,useFrame,useThree} from '@react-three/fiber'
+import {Stars} from '@react-three/drei'
 import * as THREE from 'three'
-
-type Pose = { t: number; x: number; y: number; z: number; yaw: number; pitch: number }
-type Run = Pose[]
-const LEDGE = { x: 0, z: -4.5, w: 4.4, d: 3.2, top: 2.25 }
-
-function World() {
-  return <>
-    <color attach="background" args={['#080d13']} />
-    <fog attach="fog" args={['#111c27', 13, 34]} />
-    <ambientLight intensity={0.5} color="#c5d7e5" />
-    <hemisphereLight args={['#dcecff', '#202a34', 0.55]} />
-    <directionalLight position={[-4, 9, 4]} intensity={1.2} castShadow shadow-mapSize={[2048, 2048]} />
-    <pointLight position={[0, 5.7, -4]} intensity={13} distance={13} color="#c5e1f5" />
-    <pointLight position={[0, 3, 5]} intensity={4} distance={9} color="#8eb5d0" />
-    <Stars radius={75} depth={40} count={500} factor={2} fade speed={0.12} />
-    <mesh position={[0, -0.18, 0]} receiveShadow><boxGeometry args={[13, .36, 15]} /><meshStandardMaterial color="#35414b" roughness={.82} /></mesh>
-    <mesh position={[0, 3.25, -7.35]}><boxGeometry args={[13, 6.5, .3]} /><meshStandardMaterial color="#c6cdd1" roughness={.92} /></mesh>
-    <mesh position={[-6.35, 3.25, 0]}><boxGeometry args={[.3, 6.5, 15]} /><meshStandardMaterial color="#aeb9c2" roughness={.9} /></mesh>
-    <mesh position={[6.35, 3.25, 0]}><boxGeometry args={[.3, 6.5, 15]} /><meshStandardMaterial color="#aeb9c2" roughness={.9} /></mesh>
-    <mesh position={[0, 6.55, 0]}><boxGeometry args={[13, .2, 15]} /><meshStandardMaterial color="#e0e4e6" roughness={.9} /></mesh>
-    <mesh position={[0, LEDGE.top-.18, LEDGE.z]} castShadow receiveShadow><boxGeometry args={[LEDGE.w, .36, LEDGE.d]} /><meshStandardMaterial color="#687783" roughness={.65} metalness={.16} /></mesh>
-    <mesh position={[0, LEDGE.top+.015, LEDGE.z]}><boxGeometry args={[LEDGE.w-.12, .035, LEDGE.d-.12]} /><meshStandardMaterial color="#a9b7c0" roughness={.6} /></mesh>
-    <mesh position={[0, 6.27, -1]}><boxGeometry args={[4.2, .035, .35]} /><meshStandardMaterial color="#f3f5f3" emissive="#d7e8f5" emissiveIntensity={2} /></mesh>
-    {/* An indistinct bed-like shape: a clue, not an explanation. */}
-    <mesh position={[0, .55, 5.1]} castShadow><boxGeometry args={[2.8,.25,1.35]} /><meshStandardMaterial color="#d9dfe2" roughness={.9} /></mesh>
-    <mesh position={[0,.74,5.1]}><boxGeometry args={[2.65,.12,1.2]} /><meshStandardMaterial color="#eef0ed" roughness={.95} /></mesh>
-    <mesh position={[0,.86,5.68]}><boxGeometry args={[2.8,.55,.12]} /><meshStandardMaterial color="#87949e" metalness={.3} /></mesh>
-    {[-1.15,1.15].map(x=><mesh key={x} position={[x,.25,5.1]}><cylinderGeometry args={[.05,.05,.5,12]} /><meshStandardMaterial color="#66737d" metalness={.7} /></mesh>)}
-  </>
+type Pose={t:number;x:number;y:number;z:number;yaw:number;pitch:number};type Run=Pose[]
+type Action='forward'|'back'|'left'|'right'|'jump'|'sprint'|'replay'|'interact'|'pause'
+type Bindings=Record<Action,string>
+const DEFAULT:Bindings={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',jump:'Space',sprint:'ShiftLeft',replay:'KeyR',interact:'KeyE',pause:'Escape'}
+const LABEL:Record<Action,string>={forward:'Move forward',back:'Move backward',left:'Move left',right:'Move right',jump:'Jump',sprint:'Sprint',replay:'Replay last run',interact:'Interact',pause:'Pause'}
+const ACTIONS=Object.keys(DEFAULT) as Action[]
+const LEDGE={x:0,z:-4.45,w:4.2,d:3.1,top:2.15}
+const BLOCKS=[{x:-3.75,z:-2.4,w:.72,d:.72,h:2.8},{x:3.75,z:-2.4,w:.72,d:.72,h:2.8},{x:-3.75,z:2.35,w:.72,d:.72,h:2.8},{x:3.75,z:2.35,w:.72,d:.72,h:2.8},{x:-2.55,z:1.05,w:1.25,d:1.1,h:1.05},{x:2.55,z:-.2,w:1.35,d:1.2,h:.8},{x:-2.7,z:-5.5,w:1.05,d:.8,h:.72},{x:2.75,z:4.05,w:1.2,d:.85,h:.9}]
+const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v))
+const keyName=(c:string)=>({Space:'SPACE',ShiftLeft:'SHIFT',ShiftRight:'SHIFT',Escape:'ESC',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'} as Record<string,string>)[c]??c.replace('Key','').replace('Digit','')
+function World(){return <>
+ <color attach="background" args={['#080d13']}/><fog attach="fog" args={['#111c27',14,36]}/><ambientLight intensity={.52} color="#c5d7e5"/><hemisphereLight args={['#dcecff','#202a34',.55]}/><directionalLight position={[-4,9,4]} intensity={1.25} castShadow shadow-mapSize={[2048,2048]}/><pointLight position={[0,5.7,-4]} intensity={12} distance={14} color="#c5e1f5"/><pointLight position={[0,3,5]} intensity={4} distance={10} color="#8eb5d0"/><Stars radius={75} depth={40} count={450} factor={2} fade speed={.12}/>
+ <mesh position={[0,-.18,0]} receiveShadow><boxGeometry args={[13,.36,15]}/><meshStandardMaterial color="#35414b" roughness={.82}/></mesh>
+ <mesh position={[0,3.25,-7.35]}><boxGeometry args={[13,6.5,.3]}/><meshStandardMaterial color="#9eabb4"/></mesh><mesh position={[-6.35,3.25,0]}><boxGeometry args={[.3,6.5,15]}/><meshStandardMaterial color="#8999a5"/></mesh><mesh position={[6.35,3.25,0]}><boxGeometry args={[.3,6.5,15]}/><meshStandardMaterial color="#8999a5"/></mesh><mesh position={[0,6.55,0]}><boxGeometry args={[13,.2,15]}/><meshStandardMaterial color="#c5cdd1"/></mesh>
+ <mesh position={[0,LEDGE.top-.18,LEDGE.z]} castShadow receiveShadow><boxGeometry args={[LEDGE.w,.36,LEDGE.d]}/><meshStandardMaterial color="#687783" roughness={.65} metalness={.16}/></mesh><mesh position={[0,LEDGE.top+.015,LEDGE.z]}><boxGeometry args={[LEDGE.w-.12,.035,LEDGE.d-.12]}/><meshStandardMaterial color="#a9b7c0"/></mesh>
+ {BLOCKS.map((b,i)=><group key={i} position={[b.x,b.h/2,b.z]}><mesh castShadow receiveShadow><boxGeometry args={[b.w,b.h,b.d]}/><meshStandardMaterial color={i<4?'#53636f':'#596873'} roughness={.78}/></mesh><mesh position={[0,b.h/2+.012,0]}><boxGeometry args={[b.w*.94,.025,b.d*.94]}/><meshStandardMaterial color="#9cb2c0" emissive="#263f50" emissiveIntensity={.35}/></mesh></group>)}
+ <mesh position={[0,6.27,-1]}><boxGeometry args={[4.2,.035,.35]}/><meshStandardMaterial color="#f3f5f3" emissive="#d7e8f5" emissiveIntensity={2}/></mesh>
+ <mesh position={[0,.55,5.1]} castShadow><boxGeometry args={[2.8,.25,1.35]}/><meshStandardMaterial color="#d9dfe2"/></mesh><mesh position={[0,.74,5.1]}><boxGeometry args={[2.65,.12,1.2]}/><meshStandardMaterial color="#eef0ed"/></mesh><mesh position={[0,.86,5.68]}><boxGeometry args={[2.8,.55,.12]}/><meshStandardMaterial color="#87949e"/></mesh>
+ </>}
+function Echo({pose}:{pose:Pose|null}){if(!pose)return null;return <group position={[pose.x,pose.y-1.65,pose.z]} rotation={[0,pose.yaw,0]}><mesh position={[0,.88,0]} castShadow><capsuleGeometry args={[.29,.82,5,12]}/><meshStandardMaterial color="#9bdcff" emissive="#4da8d8" emissiveIntensity={1.15} transparent opacity={.38} depthWrite={false}/></mesh><mesh position={[0,1.58,0]}><sphereGeometry args={[.23,20,16]}/><meshStandardMaterial color="#d9f4ff" emissive="#70cafa" emissiveIntensity={1.5} transparent opacity={.5} depthWrite={false}/></mesh><pointLight position={[0,1.1,0]} color="#69caff" intensity={.8} distance={2.5}/></group>}
+function Console(){return <group position={[0,0,6.55]}><mesh position={[0,.68,0]} castShadow><boxGeometry args={[.72,1.3,.28]}/><meshStandardMaterial color="#293640" metalness={.65}/></mesh><mesh position={[0,1.13,-.16]}><boxGeometry args={[.42,.22,.035]}/><meshStandardMaterial color="#9ac9e2" emissive="#4b91bc" emissiveIntensity={2}/></mesh><mesh position={[0,.7,-.18]}><cylinderGeometry args={[.15,.15,.08,32]}/><meshStandardMaterial color="#d5e6ef" emissive="#7db9d9" emissiveIntensity={1.8}/></mesh></group>}
+function Player({active,bindings,echoRun,setLiveRun,setEchoPose,restartToken,setMapPosition,onInteract}:{active:boolean;bindings:Bindings;echoRun:Run;setLiveRun:(r:Run)=>void;setEchoPose:(p:Pose|null)=>void;restartToken:number;setMapPosition:(p:{x:number;z:number})=>void;onInteract:()=>void}){
+ const {camera}=useThree(),keys=useRef<Record<string,boolean>>({}),yaw=useRef(0),pitch=useRef(0),vy=useRef(0),elapsed=useRef(0),runStart=useRef(0),sample=useRef(0),runRef=useRef<Run>([]),echoRef=useRef(echoRun),echoTime=useRef(0),velocity=useRef(new THREE.Vector3()),grounded=useRef(true),mapTick=useRef(0),bindRef=useRef(bindings)
+ bindRef.current=bindings
+ useEffect(()=>{camera.position.set(0,1.65,1.9)},[camera])
+ useEffect(()=>{echoRef.current=echoRun;echoTime.current=0;runStart.current=elapsed.current},[echoRun,restartToken])
+ useEffect(()=>{const down=(e:KeyboardEvent)=>{if(Object.values(bindRef.current).includes(e.code))e.preventDefault();keys.current[e.code]=true},up=(e:KeyboardEvent)=>{keys.current[e.code]=false},look=(e:MouseEvent)=>{if(document.pointerLockElement===document.querySelector('canvas')){yaw.current-=e.movementX*.0022;pitch.current=clamp(pitch.current-e.movementY*.002,-1.25,1.25)}},blur=()=>{keys.current={}};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('mousemove',look);window.addEventListener('blur',blur);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('mousemove',look);window.removeEventListener('blur',blur)}},[])
+ useFrame((_,delta)=>{if(!active)return;const dt=Math.min(delta,.035),k=keys.current,b=bindRef.current,f=Number(!!k[b.forward])-Number(!!k[b.back]),s=Number(!!k[b.right])-Number(!!k[b.left]),input=new THREE.Vector3(s,0,-f);if(input.lengthSq()>1)input.normalize();input.applyAxisAngle(new THREE.Vector3(0,1,0),yaw.current)
+ const desired=input.multiplyScalar(k[b.sprint]?5.25:3.45),blend=1-Math.exp(-(desired.lengthSq()?16:20)*dt);velocity.current.x=THREE.MathUtils.lerp(velocity.current.x,desired.x,blend);velocity.current.z=THREE.MathUtils.lerp(velocity.current.z,desired.z,blend)
+ const radius=.29,oldX=camera.position.x,oldZ=camera.position.z,feet=camera.position.y-1.65
+ const overlap=(x:number,z:number,bx:number,bz:number,w:number,d:number)=>x+radius>bx-w/2&&x-radius<bx+w/2&&z+radius>bz-d/2&&z-radius<bz+d/2
+ let nx=clamp(oldX+velocity.current.x*dt,-6.15,6.15),nz=oldZ
+ for(const o of BLOCKS)if(feet<o.h-.02&&feet>-.08&&overlap(nx,nz,o.x,o.z,o.w,o.d))nx=oldX
+ if(feet<LEDGE.top-.02&&feet>LEDGE.top-1&&overlap(nx,nz,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d))nx=oldX
+ camera.position.x=nx;nz=clamp(oldZ+velocity.current.z*dt,-7.1,7.1)
+ for(const o of BLOCKS)if(feet<o.h-.02&&feet>-.08&&overlap(camera.position.x,nz,o.x,o.z,o.w,o.d))nz=oldZ
+ const onLedge=feet>=LEDGE.top-.08&&overlap(camera.position.x,oldZ,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d)
+ if(feet<LEDGE.top-.02&&!onLedge&&feet>LEDGE.top-1&&overlap(camera.position.x,nz,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d))nz=oldZ
+ camera.position.z=nz
+ if(k[b.jump]&&grounded.current){vy.current=6.35;grounded.current=false;keys.current[b.jump]=false}
+ const previousFeet=camera.position.y-1.65;vy.current-=17*dt;camera.position.y+=vy.current*dt;let floor=0
+ if(overlap(camera.position.x,camera.position.z,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d)&&vy.current<=0&&previousFeet>=LEDGE.top-.08)floor=LEDGE.top
+ for(const o of BLOCKS)if(overlap(camera.position.x,camera.position.z,o.x,o.z,o.w,o.d)&&vy.current<=0&&previousFeet>=o.h-.08)floor=Math.max(floor,o.h)
+ if(camera.position.y-1.65<=floor){camera.position.y=floor+1.65;vy.current=0;grounded.current=true}else grounded.current=false
+ camera.rotation.order='YXZ';camera.rotation.set(pitch.current,yaw.current,0);elapsed.current+=dt;sample.current+=dt;mapTick.current+=dt
+ if(sample.current>=.05){sample.current=0;const p:Pose={t:elapsed.current-runStart.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
+ if(mapTick.current>.12){mapTick.current=0;setMapPosition({x:camera.position.x,z:camera.position.z})}
+ if(echoRef.current.length>1){const arr=echoRef.current,dur=arr[arr.length-1].t;echoTime.current=Math.min(echoTime.current+dt,dur);let i=0;while(i<arr.length-2&&arr[i+1].t<echoTime.current)i++;const a=arr[i],bb=arr[Math.min(i+1,arr.length-1)],m=bb.t===a.t?0:(echoTime.current-a.t)/(bb.t-a.t);setEchoPose({t:echoTime.current,x:THREE.MathUtils.lerp(a.x,bb.x,m),y:THREE.MathUtils.lerp(a.y,bb.y,m),z:THREE.MathUtils.lerp(a.z,bb.z,m),yaw:THREE.MathUtils.lerp(a.yaw,bb.yaw,m),pitch:0})}else setEchoPose(null)
+ if(camera.position.distanceTo(new THREE.Vector3(0,0,6.55))<1.7&&k[b.interact]){keys.current[b.interact]=false;onInteract()}
+ })
+ return null
 }
-
-function Echo({ pose }: { pose: Pose | null }) {
-  if (!pose) return null
-  return <group position={[pose.x, pose.y-1.65, pose.z]} rotation={[0,pose.yaw,0]}>
-    <mesh position={[0,.88,0]} castShadow><capsuleGeometry args={[.29,.82,5,12]} /><meshStandardMaterial color="#9bdcff" emissive="#4da8d8" emissiveIntensity={1.15} transparent opacity={.34} depthWrite={false} roughness={.2} /></mesh>
-    <mesh position={[0,1.58,0]}><sphereGeometry args={[.23,20,16]} /><meshStandardMaterial color="#d9f4ff" emissive="#70cafa" emissiveIntensity={1.5} transparent opacity={.46} depthWrite={false} /></mesh>
-    <pointLight position={[0,1.1,0]} color="#69caff" intensity={.8} distance={2.5} />
-  </group>
-}
-
-function Console({ onRestart }: { onRestart: () => void }) {
-  const [near,setNear]=useState(false)
-  const fired=useRef(false)
-  useFrame(({camera})=>{ const n=camera.position.distanceTo(new THREE.Vector3(0,.7,6.25))<2.15; if(n!==near)setNear(n) })
-  useEffect(()=>{
-    const key=(e:KeyboardEvent)=>{ if(e.code==='KeyE' && near && !fired.current){fired.current=true;onRestart();setTimeout(()=>{fired.current=false},500)} }
-    window.addEventListener('keydown',key); return ()=>window.removeEventListener('keydown',key)
-  },[near,onRestart])
-  return <group position={[0,0,6.55]}>
-    <mesh position={[0,.68,0]} castShadow><boxGeometry args={[.72,1.3,.28]} /><meshStandardMaterial color="#293640" metalness={.65} roughness={.35} /></mesh>
-    <mesh position={[0,1.13,-.16]}><boxGeometry args={[.42,.22,.035]} /><meshStandardMaterial color="#9ac9e2" emissive="#4b91bc" emissiveIntensity={2} /></mesh>
-    <mesh position={[0,.7,-.18]}><cylinderGeometry args={[.15,.15,.08,32]} /><meshStandardMaterial color="#d5e6ef" emissive="#7db9d9" emissiveIntensity={1.8} /></mesh>
-    {near&&<pointLight position={[0,1.1,-.5]} color="#8ed6ff" intensity={2.5} distance={3}/>}
-  </group>
-}
-
-function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken, setMapPosition }: {
-  active:boolean; setLiveRun:(r:Run)=>void; echoRun:Run; setEchoPose:(p:Pose|null)=>void; restartToken:number; setMapPosition:(p:{x:number;z:number})=>void
-}) {
-  const {camera}=useThree()
-  const keys=useRef<Record<string,boolean>>({})
-  const yaw=useRef(0), pitch=useRef(0), vy=useRef(0), elapsed=useRef(0), runStart=useRef(0), sample=useRef(0)
-  const runRef=useRef<Run>([])
-  const echoRef=useRef(echoRun)
-  const echoTime=useRef(0)
-  const echoPoseRef=useRef<Pose|null>(null)
-  const wasGrounded=useRef(true)
-  const velocity=useRef(new THREE.Vector3())
-  useEffect(()=>{camera.position.set(0,1.65,1.9)},[camera])
-  useEffect(()=>{runRef.current=liveRun},[liveRun])
-  useEffect(()=>{echoRef.current=echoRun;echoTime.current=0;echoPoseRef.current=null;runStart.current=elapsed.current},[echoRun,restartToken])
-  useEffect(()=>{
-    const down=(e:KeyboardEvent)=>{keys.current[e.code]=true;if(e.code==='Space')e.preventDefault()}
-    const up=(e:KeyboardEvent)=>{keys.current[e.code]=false}
-    const look=(e:MouseEvent)=>{if(document.pointerLockElement===document.querySelector('canvas')){yaw.current-=e.movementX*.0022;pitch.current=THREE.MathUtils.clamp(pitch.current-e.movementY*.002,-1.3,1.3)}}
-    window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('mousemove',look)
-    return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('mousemove',look)}
-  },[])
-  useFrame((_,delta)=>{
-    if(!active)return
-    const dt=Math.min(delta,.04)
-    const f=Number(keys.current.KeyW||keys.current.ArrowUp)-Number(keys.current.KeyS||keys.current.ArrowDown)
-    const s=Number(keys.current.KeyD||keys.current.ArrowRight)-Number(keys.current.KeyA||keys.current.ArrowLeft)
-    const input=new THREE.Vector3(s,0,-f)
-    if(input.lengthSq()>1)input.normalize()
-    input.applyAxisAngle(new THREE.Vector3(0,1,0),yaw.current)
-    const speed=keys.current.ShiftLeft?5.2:3.45
-    const desired=input.multiplyScalar(speed)
-    const accel=desired.lengthSq()>0?15:19
-    const blend=1-Math.exp(-accel*dt)
-    velocity.current.x=THREE.MathUtils.lerp(velocity.current.x,desired.x,blend)
-    velocity.current.z=THREE.MathUtils.lerp(velocity.current.z,desired.z,blend)
-    camera.position.x=THREE.MathUtils.clamp(camera.position.x+velocity.current.x*dt,-6,6)
-    camera.position.z=THREE.MathUtils.clamp(camera.position.z+velocity.current.z*dt,-7,7)
-    if(keys.current.Space&&wasGrounded.current){vy.current=6.1;wasGrounded.current=false;keys.current.Space=false}
-    vy.current-=16*dt
-    camera.position.y+=vy.current*dt
-    let floor=1.65
-    const ep=echoPoseRef.current
-    if(ep&&Math.hypot(camera.position.x-ep.x,camera.position.z-ep.z)<.48&&camera.position.y<=ep.y+.24&&camera.position.y>=ep.y-.65&&vy.current<=0)floor=Math.max(floor,ep.y+.24)
-    if(camera.position.x>LEDGE.x-LEDGE.w/2-.15&&camera.position.x<LEDGE.x+LEDGE.w/2+.15&&camera.position.z>LEDGE.z-LEDGE.d/2-.15&&camera.position.z<LEDGE.z+LEDGE.d/2+.15)floor=Math.max(floor,LEDGE.top+1.65)
-    if(camera.position.y<=floor){camera.position.y=floor;vy.current=0;wasGrounded.current=true}else wasGrounded.current=false
-    camera.rotation.order='YXZ';camera.rotation.set(pitch.current,yaw.current,0)
-    elapsed.current+=dt;sample.current+=dt
-    if(sample.current>=.05){sample.current=0;setMapPosition({x:camera.position.x,z:camera.position.z});const p:Pose={t:elapsed.current-runStart.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
-    if(echoRef.current.length>1){
-      const duration=echoRef.current[echoRef.current.length-1].t
-      echoTime.current=Math.min(echoTime.current+dt,duration)
-      const arr=echoRef.current;let i=0
-      while(i<arr.length-2&&arr[i+1].t<echoTime.current)i++
-      const a=arr[i],b=arr[Math.min(i+1,arr.length-1)],mix=b.t===a.t?0:(echoTime.current-a.t)/(b.t-a.t)
-      const p:Pose={t:echoTime.current,x:THREE.MathUtils.lerp(a.x,b.x,mix),y:THREE.MathUtils.lerp(a.y,b.y,mix),z:THREE.MathUtils.lerp(a.z,b.z,mix),yaw:THREE.MathUtils.lerp(a.yaw,b.yaw,mix),pitch:0}
-      echoPoseRef.current=p;setEchoPose(p)
-    }else{echoPoseRef.current=null;setEchoPose(null)}
-  })
-  return null
-}
-
+function MapPanel({position}:{position:{x:number;z:number}}){return <div className="mini-map"><div className="map-label">ROOM MAP</div><div className="map-room"><span className="map-ledge">RAISED LEDGE</span>{BLOCKS.map((o,i)=><i key={i} className="map-obstacle" style={{left:`${(o.x+6.1)/12.2*100}%`,top:`${(7.1-o.z)/14.2*100}%`,width:`${o.w/12.2*100}%`,height:`${o.d/14.2*100}%`}}/>)}<span className="map-console">CONSOLE</span><span className="map-player" style={{left:`${(position.x+6.1)/12.2*100}%`,top:`${(7.1-position.z)/14.2*100}%`}}/></div></div>}
 export default function App(){
-  const [active,setActive]=useState(false)
-  const [liveRun,setLiveRun]=useState<Run>([])
-  const [echoRun,setEchoRun]=useState<Run>([])
-  const [echoPose,setEchoPose]=useState<Pose|null>(null)
-  const [mapPosition,setMapPosition]=useState({x:0,z:1.9})
-  const [message,setMessage]=useState('The room is quiet. Something here remembers you.')
-  const [help,setHelp]=useState(false)
-  const [restartToken,setRestartToken]=useState(0)
-  const liveRef=useRef(liveRun);liveRef.current=liveRun
-  const restart=useCallback(()=>{
-    const run=liveRef.current
-    if(run.length<12){setMessage('Walk around for a few seconds first. Then activate the console or press R.');return}
-    setEchoRun(run);setLiveRun([]);setMessage('An earlier version of you is here. Find a way up.');setRestartToken(v=>v+1)
-  },[])
-  useEffect(()=>{
-    const key=(e:KeyboardEvent)=>{if(e.code==='KeyR'&&active)restart()}
-    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)
-  },[active,restart])
-  const enter=()=>{document.querySelector('canvas')?.requestPointerLock();setActive(true);setMessage('Explore the room. Your movements are being remembered.')}
-  return <main className="game-shell">
-    <Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]} onPointerDown={() => { if(active && document.pointerLockElement!==document.querySelector('canvas')) document.querySelector('canvas')?.requestPointerLock() }}>
-      <World/><Echo pose={echoPose}/><Console onRestart={restart}/>
-      <Player active={active} setLiveRun={setLiveRun} echoRun={echoRun} setEchoPose={setEchoPose} restartToken={restartToken} setMapPosition={setMapPosition}/>
-    </Canvas>
-    {!active&&<section className="title-screen">
-      <div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY</div>
-      <h1>ECHOES <span>OF</span> US</h1><div className="tagline">TOGETHER AGAIN</div>
-      <p className="intro-copy">Some moments refuse to disappear.</p>
-      <button className="primary-button" onClick={enter}>ENTER THE ROOM <span>↗</span></button>
-      <div className="title-foot">A story told in the spaces between memories</div>
-    </section>}
-    {active&&<>
-      <div className="crosshair"><i/></div>
-      <div className="mini-map" aria-label="Room map">
-        <div className="map-label">ROOM MAP</div>
-        <div className="map-room"><span className="map-ledge">RAISED LEDGE</span><span className="map-console">CONSOLE</span><span className="map-player" style={{left:`${((mapPosition.x+6)/12)*100}%`,top:`${((7-mapPosition.z)/14)*100}%`}}/></div>
-      </div>
-      <div className="hud-top"><span>CHAPTER 01</span><span>THE ROOM</span></div>
-      <div className="echo-status"><span className={echoRun.length?'status-light active':'status-light'}/>{echoRun.length?'ECHO PRESENT':'NO ECHO'}</div>
-      <div className="hud-bottom"><div className="objective"><span className="objective-dot"/>{message}</div><div className="controls-strip">WASD MOVE <b>·</b> MOUSE LOOK <b>·</b> SPACE JUMP <b>·</b> R REPLAY</div></div>
-      <button className="help-button" onClick={()=>setHelp(v=>!v)}>?</button>
-      {help&&<div className="help-panel"><b>HOW TO PLAY</b><p>Walk around to record your movements. Press R to replay the last run as an Echo.</p><p>Try recording a route beneath the raised ledge. Restart, then jump onto the Echo to gain height.</p><p>The glowing console can also restart your recording when you are nearby (E).</p><button onClick={()=>setHelp(false)}>CLOSE</button></div>}
-    </>}
-  </main>
+ const [screen,setScreen]=useState<'menu'|'playing'|'paused'|'settings'>('menu'),[settingsFrom,setSettingsFrom]=useState<'menu'|'paused'>('menu'),[liveRun,setLiveRun]=useState<Run>([]),[echoRun,setEchoRun]=useState<Run>([]),[echoPose,setEchoPose]=useState<Pose|null>(null),[mapPosition,setMapPosition]=useState({x:0,z:1.9}),[message,setMessage]=useState('Explore the room. Record a short route, then replay it as your Echo.'),[restartToken,setRestartToken]=useState(0),[bindings,setBindings]=useState<Bindings>(()=>{try{return {...DEFAULT,...JSON.parse(localStorage.getItem('echo-controls')||'{}')}}catch{return DEFAULT}}),[waitingFor,setWaitingFor]=useState<Action|null>(null)
+ const liveRef=useRef(liveRun);liveRef.current=liveRun
+ const replay=useCallback(()=>{const run=liveRef.current;if(run.length<8){setMessage('Record a little movement first. Then press REPLAY LAST RUN.');return}setEchoRun(run);setLiveRun([]);liveRef.current=[];setEchoPose(null);setMessage('ECHO PLAYING — your previous movements are repeating.');setRestartToken(v=>v+1)},[])
+ const start=()=>{setLiveRun([]);liveRef.current=[];setEchoRun([]);setEchoPose(null);setMessage('Explore the room. Your movements are being recorded.');setScreen('playing');setTimeout(()=>document.querySelector('canvas')?.requestPointerLock(),100)}
+ const pause=useCallback(()=>{setScreen('paused');document.exitPointerLock?.()},[]),resume=()=>{setScreen('playing');setTimeout(()=>document.querySelector('canvas')?.requestPointerLock(),100)}
+ const openSettings=(from:'menu'|'paused')=>{setSettingsFrom(from);setWaitingFor(null);setScreen('settings');document.exitPointerLock?.()}
+ const updateBinding=(action:Action,code:string)=>setBindings(old=>{const next={...old},other=Object.entries(next).find(([a,v])=>v===code&&a!==action)?.[0] as Action|undefined;if(other)next[other]=old[action];next[action]=code;localStorage.setItem('echo-controls',JSON.stringify(next));return next})
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if(waitingFor){e.preventDefault();if(e.code==='Escape'){setWaitingFor(null);return}updateBinding(waitingFor,e.code);setWaitingFor(null);return}if(e.code===bindings.pause){if(screen==='playing'){e.preventDefault();pause()}else if(screen==='paused'){e.preventDefault();resume()}}if(screen==='playing'&&e.code===bindings.replay){e.preventDefault();replay()}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[bindings,screen,waitingFor,pause,replay])
+ const settingsPanel=<section className="modal-panel settings-panel"><div className="panel-kicker">GAME OPTIONS</div><h2>SETTINGS</h2><p className="panel-subtitle">Select a control, then press the key you want to assign.</p><div className="binding-list">{ACTIONS.map(a=><div className="binding-row" key={a}><span>{LABEL[a]}</span><button className={waitingFor===a?'binding-key listening':''} onClick={()=>setWaitingFor(a)}>{waitingFor===a?'PRESS A KEY':keyName(bindings[a])}</button></div>)}</div><div className="panel-actions"><button className="subtle-button" onClick={()=>{setBindings(DEFAULT);localStorage.setItem('echo-controls',JSON.stringify(DEFAULT));setWaitingFor(null)}}>RESET DEFAULTS</button><button className="primary-button" onClick={()=>setScreen(settingsFrom)}>BACK</button></div></section>
+ return <main className="game-shell"><Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]} onPointerDown={()=>{if(screen==='playing'&&document.pointerLockElement!==document.querySelector('canvas'))document.querySelector('canvas')?.requestPointerLock()}}><World/><Echo pose={echoPose}/><Console/><Player active={screen==='playing'} bindings={bindings} echoRun={echoRun} setLiveRun={setLiveRun} setEchoPose={setEchoPose} restartToken={restartToken} setMapPosition={setMapPosition} onInteract={replay}/></Canvas>
+ {screen==='menu'&&<section className="title-screen menu-screen"><div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY</div><h1>ECHOES <span>OF</span> US</h1><div className="tagline">TOGETHER AGAIN</div><p className="intro-copy">Some moments refuse to disappear.</p><div className="menu-actions"><button className="primary-button" onClick={start}>PLAY <span>↗</span></button><button className="secondary-button" onClick={()=>openSettings('menu')}>SETTINGS</button></div><div className="title-foot">A story told in the spaces between memories</div></section>}
+ {screen==='playing'&&<><div className="crosshair"><i/></div><MapPanel position={mapPosition}/><div className="hud-top"><span>CHAPTER 01</span><span>THE ROOM</span></div><div className="echo-status"><span className={echoRun.length?'status-light active':'status-light'}/>{echoRun.length?'ECHO PRESENT':'RECORDING'}</div><div className="hud-bottom"><div className="objective"><span className="objective-dot"/>{message}</div><div className="controls-strip">{keyName(bindings.forward)}{keyName(bindings.left)}{keyName(bindings.back)}{keyName(bindings.right)} MOVE · {keyName(bindings.jump)} JUMP · {keyName(bindings.replay)} REPLAY · {keyName(bindings.pause)} PAUSE</div></div><div className="game-actions"><button className="replay-button" onClick={replay} disabled={liveRun.length<8}>↻ &nbsp; REPLAY LAST RUN</button><button className="pause-button" onClick={pause}>Ⅱ</button></div></>}
+ {screen==='paused'&&<section className="overlay-screen"><div className="modal-panel"><div className="panel-kicker">CHAPTER 01 · THE ROOM</div><h2>PAUSED</h2><p className="panel-subtitle">Your current recording is preserved.</p><div className="stack-actions"><button className="primary-button" onClick={resume}>RESUME</button><button className="secondary-button" onClick={()=>openSettings('paused')}>SETTINGS</button><button className="secondary-button" onClick={replay}>REPLAY LAST RUN</button><button className="text-button" onClick={()=>{document.exitPointerLock?.();setScreen('menu')}}>MAIN MENU</button></div></div></section>}
+ {screen==='settings'&&<section className="overlay-screen">{settingsPanel}</section>}
+ </main>
 }
