@@ -58,8 +58,8 @@ function Console({ onRestart }: { onRestart: () => void }) {
   </group>
 }
 
-function Player({ active, liveRun, setLiveRun, echoRun, setEchoPose, setMessage, restartToken }: {
-  active:boolean; liveRun:Run; setLiveRun:(r:Run)=>void; echoRun:Run; setEchoPose:(p:Pose|null)=>void; setMessage:(s:string)=>void; restartToken:number
+function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken }: {
+  active:boolean; setLiveRun:(r:Run)=>void; echoRun:Run; setEchoPose:(p:Pose|null)=>void; restartToken:number
 }) {
   const {camera}=useThree()
   const keys=useRef<Record<string,boolean>>({})
@@ -136,7 +136,7 @@ export default function App(){
   return <main className="game-shell">
     <Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]}>
       <World/><Echo pose={echoPose}/><Console onRestart={restart}/>
-      <Player active={active} liveRun={liveRun} setLiveRun={setLiveRun} echoRun={echoRun} setEchoPose={setEchoPose} setMessage={setMessage} restartToken={restartToken}/>
+      <Player active={active} setLiveRun={setLiveRun} echoRun={echoRun} setEchoPose={setEchoPose} restartToken={restartToken}/>
       {active&&<PointerLockControls/>}
     </Canvas>
     {!active&&<section className="title-screen">
