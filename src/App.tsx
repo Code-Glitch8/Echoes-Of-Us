@@ -1,6 +1,5 @@
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {Canvas,useFrame,useThree} from '@react-three/fiber'
-import {Stars} from '@react-three/drei'
 import * as THREE from 'three'
 type Pose={t:number;x:number;y:number;z:number;yaw:number;pitch:number};type Run=Pose[]
 type Action='forward'|'back'|'left'|'right'|'jump'|'sprint'|'replay'|'interact'|'pause'
