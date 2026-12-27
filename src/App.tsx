@@ -69,6 +69,7 @@ function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken }: {
   const echoTime=useRef(0)
   const echoPoseRef=useRef<Pose|null>(null)
   const wasGrounded=useRef(true)
+  const velocity=useRef(new THREE.Vector3())
   useEffect(()=>{camera.position.set(0,1.65,1.9)},[camera])
   useEffect(()=>{runRef.current=liveRun},[liveRun])
   useEffect(()=>{echoRef.current=echoRun;echoTime.current=0;echoPoseRef.current=null;runStart.current=elapsed.current},[echoRun,restartToken])
@@ -79,17 +80,22 @@ function Player({ active, setLiveRun, echoRun, setEchoPose, restartToken }: {
     window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('mousemove',look)
     return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('mousemove',look)}
   },[])
-  useEffect(()=>{if(active){const c=document.querySelector('canvas');c?.requestPointerLock()}},[active])
   useFrame((_,delta)=>{
     if(!active)return
     const dt=Math.min(delta,.04)
     const f=Number(keys.current.KeyW||keys.current.ArrowUp)-Number(keys.current.KeyS||keys.current.ArrowDown)
     const s=Number(keys.current.KeyD||keys.current.ArrowRight)-Number(keys.current.KeyA||keys.current.ArrowLeft)
-    const dir=new THREE.Vector3(s,0,-f)
-    if(dir.lengthSq()>0)dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw.current)
-    const speed=keys.current.ShiftLeft?5.1:3.35
-    camera.position.x=THREE.MathUtils.clamp(camera.position.x+dir.x*speed*dt,-6,6)
-    camera.position.z=THREE.MathUtils.clamp(camera.position.z+dir.z*speed*dt,-7,7)
+    const input=new THREE.Vector3(s,0,-f)
+    if(input.lengthSq()>1)input.normalize()
+    input.applyAxisAngle(new THREE.Vector3(0,1,0),yaw.current)
+    const speed=keys.current.ShiftLeft?5.2:3.45
+    const desired=input.multiplyScalar(speed)
+    const accel=desired.lengthSq()>0?15:19
+    const blend=1-Math.exp(-accel*dt)
+    velocity.current.x=THREE.MathUtils.lerp(velocity.current.x,desired.x,blend)
+    velocity.current.z=THREE.MathUtils.lerp(velocity.current.z,desired.z,blend)
+    camera.position.x=THREE.MathUtils.clamp(camera.position.x+velocity.current.x*dt,-6,6)
+    camera.position.z=THREE.MathUtils.clamp(camera.position.z+velocity.current.z*dt,-7,7)
     if(keys.current.Space&&wasGrounded.current){vy.current=6.1;wasGrounded.current=false;keys.current.Space=false}
     vy.current-=16*dt
     camera.position.y+=vy.current*dt
@@ -134,10 +140,9 @@ export default function App(){
   },[active,restart])
   const enter=()=>{document.querySelector('canvas')?.requestPointerLock();setActive(true);setMessage('Explore the room. Your movements are being remembered.')}
   return <main className="game-shell">
-    <Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]}>
+    <Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]} onPointerDown={() => { if(active && document.pointerLockElement!==document.querySelector('canvas')) document.querySelector('canvas')?.requestPointerLock() }}>
       <World/><Echo pose={echoPose}/><Console onRestart={restart}/>
       <Player active={active} setLiveRun={setLiveRun} echoRun={echoRun} setEchoPose={setEchoPose} restartToken={restartToken}/>
-      {active&&<PointerLockControls/>}
     </Canvas>
     {!active&&<section className="title-screen">
       <div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY</div>
@@ -148,6 +153,10 @@ export default function App(){
     </section>}
     {active&&<>
       <div className="crosshair"><i/></div>
+      <div className="mini-map" aria-label="Room map">
+        <div className="map-label">ROOM MAP</div>
+        <div className="map-room"><span className="map-ledge">RAISED LEDGE</span><span className="map-console">CONSOLE</span><span className="map-player"/></div>
+      </div>
       <div className="hud-top"><span>CHAPTER 01</span><span>THE ROOM</span></div>
       <div className="echo-status"><span className={echoRun.length?'status-light active':'status-light'}/>{echoRun.length?'ECHO PRESENT':'NO ECHO'}</div>
       <div className="hud-bottom"><div className="objective"><span className="objective-dot"/>{message}</div><div className="controls-strip">WASD MOVE <b>·</b> MOUSE LOOK <b>·</b> SPACE JUMP <b>·</b> R REPLAY</div></div>
