@@ -23,7 +23,7 @@ function World({solved}:{solved:boolean}){return <>
  {Array.from({length:12},(_,i)=><mesh key={'tilex'+i} position={[-5.5+i,0.006,0]}><boxGeometry args={[.018,.008,14.6]}/><meshStandardMaterial color="#c0cacc" roughness={.8}/></mesh>)}
  {Array.from({length:14},(_,i)=><mesh key={'tilez'+i} position={[0,.006,-6.7+i]}><boxGeometry args={[12.7,.008,.018]}/><meshStandardMaterial color="#c0cacc" roughness={.8}/></mesh>)}
  
- <mesh position={[0,3.25,-7.35]}><boxGeometry args={[4.5,6.5,.3]}/><meshStandardMaterial color="#c5cecf" roughness={.9}/></mesh>
+ <mesh position={[-1.86,3.25,-7.35]}><boxGeometry args={[.78,6.5,.3]}/><meshStandardMaterial color="#c5cecf" roughness={.9}/></mesh><mesh position={[1.86,3.25,-7.35]}><boxGeometry args={[.78,6.5,.3]}/><meshStandardMaterial color="#c5cecf" roughness={.9}/></mesh>
  <mesh position={[-4.25,3.25,-7.35]}><boxGeometry args={[4.5,6.5,.3]}/><meshStandardMaterial color="#b8c4c7" roughness={.9}/></mesh>
  <mesh position={[4.25,3.25,-7.35]}><boxGeometry args={[4.5,6.5,.3]}/><meshStandardMaterial color="#b8c4c7" roughness={.9}/></mesh>
  <mesh position={[0,6.35,-7.35]}><boxGeometry args={[4.5,.3,.3]}/><meshStandardMaterial color="#aebabc"/></mesh>
