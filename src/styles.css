@@ -15,3 +15,11 @@
 .echo-status{position:absolute;top:54px;right:30px;color:rgba(207,224,236,.65);font-size:8px;letter-spacing:.13em;display:flex;align-items:center;gap:8px}.status-light{display:inline-block;width:6px;height:6px;border-radius:50%;background:#53616b}.status-light.active{background:#76d5ff;box-shadow:0 0 12px #5dcaff}
 .help-button{position:absolute;right:28px;bottom:28px;width:27px;height:27px;border:1px solid rgba(207,228,241,.35);color:#d5e5ef;background:rgba(8,15,22,.45);border-radius:50%;cursor:pointer}.help-panel{position:absolute;right:28px;bottom:66px;width:min(310px,calc(100vw - 56px));padding:20px;background:rgba(8,15,22,.92);border:1px solid rgba(185,216,237,.25);color:#c9d8e1;backdrop-filter:blur(18px);font-size:12px;line-height:1.7}.help-panel b{font:10px 'DM Mono',monospace;letter-spacing:.15em;color:#9bdcff}.help-panel button{border:0;background:transparent;color:#9bdcff;cursor:pointer;font:10px 'DM Mono',monospace;letter-spacing:.15em;padding:8px 0 0}
 @media(max-width:600px){.hud-top{left:16px;right:16px;top:16px}.hud-bottom{left:16px;right:16px;bottom:18px}.controls-strip{font-size:7px;letter-spacing:.04em}.echo-status{right:16px;top:43px}.help-button{right:16px;bottom:75px}.title-kicker{font-size:8px}}
+/* Compact room overview */
+.mini-map{position:absolute;top:76px;left:30px;width:142px;padding:8px;background:rgba(7,14,21,.58);border:1px solid rgba(188,218,237,.22);backdrop-filter:blur(10px);pointer-events:none}
+.map-label{font:8px 'DM Mono',monospace;letter-spacing:.16em;color:rgba(211,229,240,.62);margin-bottom:6px}
+.map-room{height:104px;position:relative;border:1px solid rgba(183,210,227,.38);background:rgba(130,159,177,.07)}
+.map-ledge{position:absolute;left:34px;top:12px;width:70px;height:33px;border:1px solid rgba(171,206,226,.55);display:grid;place-items:center;color:rgba(194,221,237,.7);font:6px 'DM Mono',monospace;letter-spacing:.04em}
+.map-console{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font:6px 'DM Mono',monospace;color:#9acde8;letter-spacing:.08em}
+.map-player{position:absolute;left:50%;top:68%;width:7px;height:7px;border-radius:50%;background:#e8f8ff;box-shadow:0 0 9px #85d7ff;transform:translate(-50%,-50%)}
+@media(max-width:600px){.mini-map{left:16px;top:66px;width:112px;padding:6px}.map-room{height:82px}.map-ledge{left:25px;width:58px;height:26px;font-size:5px}}
