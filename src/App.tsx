@@ -18,11 +18,11 @@ function World({solved}:{solved:boolean}){return <>
  <directionalLight position={[-4,9,4]} intensity={1.1} castShadow shadow-mapSize={[2048,2048]}/>
  <pointLight position={[0,5.8,-3]} intensity={10} distance={13} color="#e3eff4"/><pointLight position={[0,5.4,4]} intensity={7} distance={10} color="#d4e5ec"/>
  <pointLight position={[-4,3,0]} intensity={2.4} distance={7} color="#b7d9e8"/>
- <!-- tiled clinical floor -->
+ 
  <mesh position={[0,-.18,0]} receiveShadow><boxGeometry args={[13,.36,15]}/><meshStandardMaterial color="#87969b" roughness={.32}/></mesh>
  {Array.from({length:12},(_,i)=><mesh key={'tilex'+i} position={[-5.5+i,0.006,0]}><boxGeometry args={[.018,.008,14.6]}/><meshStandardMaterial color="#c0cacc" roughness={.8}/></mesh>)}
  {Array.from({length:14},(_,i)=><mesh key={'tilez'+i} position={[0,.006,-6.7+i]}><boxGeometry args={[12.7,.008,.018]}/><meshStandardMaterial color="#c0cacc" roughness={.8}/></mesh>)}
- <!-- wall panels -->
+ 
  <mesh position={[0,3.25,-7.35]}><boxGeometry args={[4.5,6.5,.3]}/><meshStandardMaterial color="#c5cecf" roughness={.9}/></mesh>
  <mesh position={[-4.25,3.25,-7.35]}><boxGeometry args={[4.5,6.5,.3]}/><meshStandardMaterial color="#b8c4c7" roughness={.9}/></mesh>
  <mesh position={[4.25,3.25,-7.35]}><boxGeometry args={[4.5,6.5,.3]}/><meshStandardMaterial color="#b8c4c7" roughness={.9}/></mesh>
@@ -30,24 +30,24 @@ function World({solved}:{solved:boolean}){return <>
  {solved?<group position={[0,0,-7.05]}><mesh position={[0,2.6,-.05]}><boxGeometry args={[2.5,5.2,.12]}/><meshStandardMaterial color="#23343b" transparent opacity={.14}/></mesh><pointLight position={[0,2.4,.7]} color="#8ed8ef" intensity={3} distance={5}/></group>:<group position={[0,2.5,-7.05]}><mesh><boxGeometry args={[2.5,5,.18]}/><meshStandardMaterial color="#66777d" metalness={.35} roughness={.5}/></mesh><mesh position={[0,0,.11]}><boxGeometry args={[2.25,4.75,.025]}/><meshStandardMaterial color="#91a6ad" transparent opacity={.28}/></mesh><mesh position={[.92,0,.16]}><sphereGeometry args={[.055,12,12]}/><meshStandardMaterial color="#d4e0e1" metalness={.8}/></mesh></group>}
  <mesh position={[-6.35,3.25,0]}><boxGeometry args={[.3,6.5,15]}/><meshStandardMaterial color="#b8c4c7"/></mesh><mesh position={[6.35,3.25,0]}><boxGeometry args={[.3,6.5,15]}/><meshStandardMaterial color="#b8c4c7"/></mesh>
  <mesh position={[0,6.55,0]}><boxGeometry args={[13,.2,15]}/><meshStandardMaterial color="#d5dcda" roughness={.85}/></mesh>
- <!-- ceiling light panels -->
+ 
  {[-4,0,4].map(x=><group key={x} position={[x,6.43,-1.5]}><mesh><boxGeometry args={[2.1,.035,.65]}/><meshStandardMaterial color="#f5f7f3" emissive="#e9f4f4" emissiveIntensity={1.5}/></mesh><pointLight position={[0,-.35,0]} intensity={2.3} distance={7} color="#edf7f8"/></group>)}
- <!-- subtle hospital bed, deliberately partially screened -->
+ 
  <group position={[0,0,5.45]}><mesh position={[0,.48,0]} castShadow><boxGeometry args={[2.35,.22,1.05]}/><meshStandardMaterial color="#aeb9bc" metalness={.35} roughness={.42}/></mesh><mesh position={[0,.64,-.03]} castShadow><boxGeometry args={[2.2,.16,.94]}/><meshStandardMaterial color="#e1e5e2" roughness={.95}/></mesh><mesh position={[0,.77,.28]}><boxGeometry args={[.72,.22,.38]}/><meshStandardMaterial color="#f0f0e9" roughness={1}/></mesh>{[-.95,.95].map(x=><group key={x}><mesh position={[x,.27,-.38]}><cylinderGeometry args={[.035,.035,.52,12]}/><meshStandardMaterial color="#77878b" metalness={.7}/></mesh><mesh position={[x,.27,.38]}><cylinderGeometry args={[.035,.035,.52,12]}/><meshStandardMaterial color="#77878b" metalness={.7}/></mesh><mesh position={[x,.55,0]}><boxGeometry args={[.07,.48,1.02]}/><meshStandardMaterial color="#a9b7b9" metalness={.4}/></mesh></group>)}</group>
- <!-- bedside monitor and cabinet -->
+ 
  <group position={[-2.05,0,5.15]}><mesh position={[0,.42,0]}><boxGeometry args={[.8,.84,.62]}/><meshStandardMaterial color="#9aa8a9" roughness={.7}/></mesh><mesh position={[0,1.12,-.12]}><boxGeometry args={[.72,.52,.12]}/><meshStandardMaterial color="#263b43" metalness={.45}/></mesh><mesh position={[0,1.12,-.045]}><boxGeometry args={[.58,.36,.018]}/><meshStandardMaterial color="#75a9b2" emissive="#4b8d9b" emissiveIntensity={.7}/></mesh><mesh position={[0,.7,-.33]}><boxGeometry args={[.14,.07,.025]}/><meshStandardMaterial color="#d7e4e4" emissive="#b5e7ed" emissiveIntensity={1}/></mesh></group>
- <!-- IV stand -->
+ 
  <group position={[2.15,0,5.2]}><mesh position={[0,1.35,0]}><cylinderGeometry args={[.025,.035,2.7,12]}/><meshStandardMaterial color="#aebdc0" metalness={.75}/></mesh><mesh position={[0,2.75,0]}><cylinderGeometry args={[.025,.025,.75,10]}/><meshStandardMaterial color="#b7c4c6" metalness={.7}/></mesh><mesh position={[0,2.25,.03]}><boxGeometry args={[.32,.48,.2]}/><meshStandardMaterial color="#d5e0df" transparent opacity={.38}/></mesh><mesh position={[0,.12,0]}><cylinderGeometry args={[.34,.34,.08,20]}/><meshStandardMaterial color="#75868b" metalness={.5}/></mesh></group>
- <!-- curtain divider and rails -->
+ 
  <mesh position={[3.45,2.6,2.65]}><boxGeometry args={[.08,5.2,3.5]}/><meshStandardMaterial color="#b7c9c8" transparent opacity={.42} side={THREE.DoubleSide}/></mesh>
  <mesh position={[3.45,5.3,2.65]}><boxGeometry args={[.09,.08,3.8]}/><meshStandardMaterial color="#87989c" metalness={.6}/></mesh>
- <!-- cabinets and chair -->
+ 
  <group position={[-5.35,0,-3.6]}><mesh position={[0,1.2,0]}><boxGeometry args={[1.35,2.4,.7]}/><meshStandardMaterial color="#b5c1c1" roughness={.7}/></mesh>{[-.42,.42].map(x=><mesh key={x} position={[x,1.2,.36]}><boxGeometry args={[.025,2.1,.025]}/><meshStandardMaterial color="#829397" metalness={.5}/></mesh>)}</group>
  <group position={[4.65,0,1.15]}><mesh position={[0,.65,0]}><boxGeometry args={[.9,.12,.85]}/><meshStandardMaterial color="#7c898d"/></mesh><mesh position={[0,1.15,-.34]}><boxGeometry args={[.9,1,.12]}/><meshStandardMaterial color="#879599"/></mesh>{[-.34,.34].map(x=><mesh key={x} position={[x,.3,0]}><boxGeometry args={[.06,.6,.06]}/><meshStandardMaterial color="#66777b" metalness={.5}/></mesh>)}</group>
- <!-- puzzle pressure plate -->
+ 
  <mesh position={[-2.35,.035,-2.15]}><boxGeometry args={[1.25,.07,1.05]}/><meshStandardMaterial color={solved?'#7fc8c6':'#596d73'} emissive={solved?'#5abfc1':'#142a30'} emissiveIntensity={solved?1.8:.25} metalness={.45}/></mesh>
  <mesh position={[-2.35,.078,-2.15]}><boxGeometry args={[.96,.018,.76]}/><meshStandardMaterial color={solved?'#b4f2e9':'#9aabb0'} emissive={solved?'#6bd8cf':'#263e45'} emissiveIntensity={solved?1.2:.2}/></mesh>
- <!-- modest room props -->
+ 
  <mesh position={[-4.8,1.3,1.8]}><boxGeometry args={[.08,2.6,2.1]}/><meshStandardMaterial color="#9eafb2" transparent opacity={.25}/></mesh>
  <mesh position={[0,2.95,-6.95]}><boxGeometry args={[1.2,.16,.05]}/><meshStandardMaterial color="#a6b7b9"/></mesh>
  <mesh position={[0,2.96,-6.91]}><boxGeometry args={[.35,.06,.025]}/><meshStandardMaterial color="#6d999f" emissive="#477b83" emissiveIntensity={.5}/></mesh>
