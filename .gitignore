@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.vite/
+public/models/*.glb
+public/carve-assets/
