@@ -2,7 +2,7 @@ name: Publish the Vite game after Pages source build
 
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: ["Build and deploy game"]
     types: [completed]
 
 permissions:
