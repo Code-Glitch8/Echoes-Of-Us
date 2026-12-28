@@ -43,9 +43,9 @@ const assets = [
     minBytes:1_000_000,
   },
   {
-    file:'three-shelf-medical-supply-cart.glb',
-    url:'https://www.innerscene.com/api/library/three-shelf-medical-supply-cart-45cc326c/download',
-    minBytes:350_000,
+    file:'mobility-walker-frame.glb',
+    url:'https://cdn.mint.gg/owned-artifacts/eb5f92d62ac22d5d3c7ed6253522a9982666c5d8b414ad1a06d99efdffe677d4',
+    minBytes:1_000_000,
   },
   {
     file:'abandoned-iv-stand.glb',
