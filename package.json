@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "predev": "npx --yes --package=https://www.getcarve.app/developers/models/carve-models-0.25.0.tgz carve-models add hospital-bed --framework r3f",
+    "predev": "node scripts/download-assets.mjs",
+    "assets:download": "node scripts/download-assets.mjs",
     "build": "tsc -b && vite build",
-    "prebuild": "npx --yes --package=https://www.getcarve.app/developers/models/carve-models-0.25.0.tgz carve-models add hospital-bed --framework r3f",
+    "prebuild": "node scripts/download-assets.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
