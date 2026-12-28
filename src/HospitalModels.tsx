@@ -89,7 +89,7 @@ function HospitalBed() {
 }
 
 function CarveHospitalBed() {
-  const { scene } = useGLTF(`${import.meta.env.BASE_URL}carve-assets/hospital-bed.glb`)
+  const { scene } = useGLTF(`${import.meta.env.BASE_URL}carve-assets/models/hospital-bed.glb`)
   const model = useMemo(() => scene.clone(true), [scene])
   return <primitive object={model} position={[0,0,5.45]} rotation={[0,Math.PI/2,0]} />
 }
