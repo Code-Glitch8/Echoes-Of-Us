@@ -20,7 +20,7 @@ const BLOCKS:Collider[]=[
  // Newly added ward props
  {x:4.85,z:-4.65,w:.9,d:1.05,h:1.05},  // wheelchair
  {x:-4.75,z:4.65,w:1.08,d:.78,h:1.4},  // crash cart
- {x:-4.75,z:1.85,w:.9,d:.65,h:.95},    // three-shelf medical supply cart
+ {x:-4.75,z:1.85,w:.78,d:.85,h:1.05},  // mobility walker frame
  {x:4.85,z:-1.65,w:.66,d:.72,h:1.65},  // IV stand
 ]
 const SEALED_DOOR:Collider={x:0,z:-7.2,w:2.5,d:.5,h:5.1}
