@@ -71,39 +71,16 @@ function Asset({ label, file, ...props }:{
 export function HospitalModels() {
   return (
     <>
-      <Asset
-        label="adjustable hospital bed"
-        file="adjustable-hospital-bed.glb"
-        position={[0,0,5.45]}
-        rotation={[0,Math.PI/2,0]}
-        scale={1.1}
-      />
-      <Asset
-        label="patient monitor"
-        file="hospital-patient-monitor.glb"
-        position={[2.05,0,5.65]}
-        rotation={[0,Math.PI/2,0]}
-        scale={0.58}
-      />
-      <Asset
-        label="folding privacy screen"
-        file="hospital-privacy-screen.glb"
-        position={[3.55,0,2.65]}
-        rotation={[0,Math.PI/2,0]}
-      />
-      <Asset
-        label="bedside cabinet"
-        file="hospital-bedside-cabinet.glb"
-        position={[-5.25,0,-3.6]}
-        scale={0.72}
-      />
-      <Asset
-        label="waiting-room seating"
-        file="hospital-waiting-room-chairs.glb"
-        position={[4.7,0,0.3]}
-        rotation={[0,-Math.PI/2,0]}
-        scale={1.1}
-      />
+      <Asset label="adjustable hospital bed" file="adjustable-hospital-bed.glb" position={[0,0,5.45]} rotation={[0,Math.PI/2,0]} scale={1.1} />
+      <Asset label="patient monitor" file="hospital-patient-monitor.glb" position={[2.05,0,5.65]} rotation={[0,Math.PI/2,0]} scale={0.58} />
+      <Asset label="folding privacy screen" file="hospital-privacy-screen.glb" position={[3.55,0,2.65]} rotation={[0,Math.PI/2,0]} />
+      <Asset label="bedside cabinet" file="hospital-bedside-cabinet.glb" position={[-5.25,0,-3.6]} scale={0.72} />
+      <Asset label="waiting-room seating" file="hospital-waiting-room-chairs.glb" position={[4.7,0,0.3]} rotation={[0,-Math.PI/2,0]} scale={1.1} />
+
+      <Asset label="folding wheelchair" file="hospital-wheelchair.glb" position={[4.85,0,-4.65]} rotation={[0,-Math.PI/2,0]} scale={0.94} />
+      <Asset label="medical crash cart" file="medical-crash-cart.glb" position={[-4.75,0,4.65]} rotation={[0,Math.PI/2,0]} scale={0.68} />
+      <Asset label="portable oxygen cylinder" file="medical-oxygen-cylinder.glb" position={[-4.75,0,1.85]} rotation={[0,Math.PI/2,0]} scale={0.86} />
+      <Asset label="abandoned IV stand" file="abandoned-iv-stand.glb" position={[4.85,0,-1.65]} scale={0.8} />
     </>
   )
 }
@@ -190,9 +167,16 @@ export function EchoCharacter({ pose }:{ pose:EchoPose|null }) {
   )
 }
 
-useGLTF.preload(modelUrl('adjustable-hospital-bed.glb'))
-useGLTF.preload(modelUrl('hospital-patient-monitor.glb'))
-useGLTF.preload(modelUrl('hospital-privacy-screen.glb'))
-useGLTF.preload(modelUrl('hospital-bedside-cabinet.glb'))
-useGLTF.preload(modelUrl('hospital-waiting-room-chairs.glb'))
-useGLTF.preload(modelUrl('doctor.glb'))
+const preloadModels = [
+  'adjustable-hospital-bed.glb',
+  'hospital-patient-monitor.glb',
+  'hospital-privacy-screen.glb',
+  'hospital-bedside-cabinet.glb',
+  'hospital-waiting-room-chairs.glb',
+  'hospital-wheelchair.glb',
+  'medical-crash-cart.glb',
+  'medical-oxygen-cylinder.glb',
+  'abandoned-iv-stand.glb',
+  'doctor.glb',
+]
+preloadModels.forEach((file) => useGLTF.preload(modelUrl(file)))
