@@ -43,9 +43,9 @@ const assets = [
     minBytes:1_000_000,
   },
   {
-    file:'medical-oxygen-cylinder.glb',
-    url:'https://mint.gg/free-3d-models/download/medical-oxygen-cylinder.glb',
-    minBytes:900_000,
+    file:'three-shelf-medical-supply-cart.glb',
+    url:'https://www.innerscene.com/api/library/three-shelf-medical-supply-cart-45cc326c/download',
+    minBytes:350_000,
   },
   {
     file:'abandoned-iv-stand.glb',
