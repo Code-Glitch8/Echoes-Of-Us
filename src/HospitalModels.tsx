@@ -79,7 +79,7 @@ export function HospitalModels() {
 
       <Asset label="folding wheelchair" file="hospital-wheelchair.glb" position={[4.85,0,-4.65]} rotation={[0,-Math.PI/2,0]} scale={0.94} />
       <Asset label="medical crash cart" file="medical-crash-cart.glb" position={[-4.75,0,4.65]} rotation={[0,Math.PI/2,0]} scale={0.68} />
-      <Asset label="three-shelf medical supply cart" file="three-shelf-medical-supply-cart.glb" position={[-4.75,0,1.85]} scale={0.95} />
+      <Asset label="mobility walker frame" file="mobility-walker-frame.glb" position={[-4.75,0,1.85]} scale={0.55} />
       <Asset label="abandoned IV stand" file="abandoned-iv-stand.glb" position={[4.85,0,-1.65]} scale={0.8} />
     </>
   )
@@ -175,7 +175,7 @@ const preloadModels = [
   'hospital-waiting-room-chairs.glb',
   'hospital-wheelchair.glb',
   'medical-crash-cart.glb',
-  'three-shelf-medical-supply-cart.glb',
+  'mobility-walker-frame.glb',
   'abandoned-iv-stand.glb',
   'doctor.glb',
 ]
