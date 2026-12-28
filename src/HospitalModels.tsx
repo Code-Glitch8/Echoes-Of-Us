@@ -55,24 +55,9 @@ function HospitalBed() {
       <meshStandardMaterial color="#d5e0df" roughness={.98} />
     </RoundedBox>
     {[-.78,.78].map(x => <group key={x}>
-      <Pipe from={[x,.31,-.43]} to={[x,.31,.43]} radius={.035} />
-      <Pipe from={[x,.31,-.43]} to={[x,.31,.43]} radius={.035} />
-      <Pipe from={[x,.31,-.43]} to={[x,.31,.43]} radius={.035} />
-      <Pipe from={[x,.30,-.43]} to={[x,.30,.43]} radius={.035} />
-      <Pipe from={[x,.30,-.43]} to={[x,.30,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
-      <Pipe from={[x,.29,-.43]} to={[x,.29,.43]} radius={.035} />
+      <Pipe from={[x,.86,-.42]} to={[x,.86,.42]} radius={.023} />
+      <Pipe from={[x,.72,-.42]} to={[x,.86,-.42]} radius={.023} />
+      <Pipe from={[x,.72,.42]} to={[x,.86,.42]} radius={.023} />
     </group>)}
     {[[-.96,-.38],[.96,-.38],[-.96,.38],[.96,.38]].map(([x,z],i) => <group key={i}>
       <Pipe from={[x,.12,z]} to={[x,.52,z]} radius={.035} />
