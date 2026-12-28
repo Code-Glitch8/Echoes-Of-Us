@@ -9,7 +9,21 @@ const DEFAULT:Bindings={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',jump
 const LABEL:Record<Action,string>={forward:'Move forward',back:'Move backward',left:'Move left',right:'Move right',jump:'Jump',sprint:'Sprint',replay:'Replay last run',interact:'Interact',pause:'Pause'}
 const ACTIONS=Object.keys(DEFAULT) as Action[]
 const LEDGE={x:0,z:-4.45,w:4.2,d:3.1,top:2.15}
-const BLOCKS: {x:number;z:number;w:number;d:number;h:number}[]=[]
+type Collider={x:number;z:number;w:number;d:number;h:number}
+const BLOCKS:Collider[]=[
+ // Existing ward furniture
+ {x:0,z:5.45,w:1.45,d:2.8,h:1.2},       // adjustable bed
+ {x:2.05,z:5.65,w:.78,d:.72,h:1.85},     // patient monitor
+ {x:3.55,z:2.65,w:.42,d:3.6,h:1.95},    // privacy screen
+ {x:-5.25,z:-3.6,w:1.15,d:.78,h:1.65},  // bedside cabinet
+ {x:4.7,z:.3,w:2.35,d:1.1,h:1.25},     // waiting-room seating
+ // Newly added ward props
+ {x:4.85,z:-4.65,w:.9,d:1.05,h:1.05},  // wheelchair
+ {x:-4.75,z:4.65,w:1.08,d:.78,h:1.4},  // crash cart
+ {x:-4.75,z:1.85,w:.72,d:.78,h:1.7},   // oxygen cylinder
+ {x:4.85,z:-1.65,w:.66,d:.72,h:1.65},  // IV stand
+]
+const SEALED_DOOR:Collider={x:0,z:-7.2,w:2.5,d:.5,h:5.1}
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v))
 const keyName=(c:string)=>({Space:'SPACE',ShiftLeft:'SHIFT',ShiftRight:'SHIFT',Escape:'ESC',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'} as Record<string,string>)[c]??c.replace('Key','').replace('Digit','')
 function World({solved}:{solved:boolean}){return <>
@@ -40,7 +54,7 @@ function World({solved}:{solved:boolean}){return <>
  <mesh position={[0,2.95,-6.95]}><boxGeometry args={[1.2,.16,.05]}/><meshStandardMaterial color="#a6b7b9"/></mesh>
  <mesh position={[0,2.96,-6.91]}><boxGeometry args={[.35,.06,.025]}/><meshStandardMaterial color="#6d999f" emissive="#477b83" emissiveIntensity={.5}/></mesh>
  </>}
-function Player({active,bindings,echoRun,setLiveRun,setEchoPose,restartToken,setMapPosition,onInteract,onPuzzleSolved,onVoiceZone}:{active:boolean;bindings:Bindings;echoRun:Run;setLiveRun:(r:Run)=>void;setEchoPose:(p:Pose|null)=>void;restartToken:number;setMapPosition:(p:{x:number;z:number})=>void;onInteract:()=>void;onPuzzleSolved:()=>void;onVoiceZone:()=>void}){
+function Player({active,doorOpen,bindings,echoRun,setLiveRun,setEchoPose,restartToken,setMapPosition,onInteract,onPuzzleSolved,onVoiceZone}:{active:boolean;doorOpen:boolean;bindings:Bindings;echoRun:Run;setLiveRun:(r:Run)=>void;setEchoPose:(p:Pose|null)=>void;restartToken:number;setMapPosition:(p:{x:number;z:number})=>void;onInteract:()=>void;onPuzzleSolved:()=>void;onVoiceZone:()=>void}){
  const {camera}=useThree(),keys=useRef<Record<string,boolean>>({}),yaw=useRef(0),pitch=useRef(0),vy=useRef(0),elapsed=useRef(0),runStart=useRef(0),sample=useRef(0),runRef=useRef<Run>([]),echoRef=useRef(echoRun),echoTime=useRef(0),velocity=useRef(new THREE.Vector3()),grounded=useRef(true),mapTick=useRef(0),voiceTriggered=useRef(false),puzzleTriggered=useRef(false),bindRef=useRef(bindings)
  bindRef.current=bindings
  useEffect(()=>{camera.position.set(0,1.65,1.9)},[camera])
@@ -50,13 +64,17 @@ function Player({active,bindings,echoRun,setLiveRun,setEchoPose,restartToken,set
  const desired=input.multiplyScalar(k[b.sprint]?5.25:3.45),blend=1-Math.exp(-(desired.lengthSq()?16:20)*dt);velocity.current.x=THREE.MathUtils.lerp(velocity.current.x,desired.x,blend);velocity.current.z=THREE.MathUtils.lerp(velocity.current.z,desired.z,blend)
  const radius=.29,oldX=camera.position.x,oldZ=camera.position.z,feet=camera.position.y-1.65
  const overlap=(x:number,z:number,bx:number,bz:number,w:number,d:number)=>x+radius>bx-w/2&&x-radius<bx+w/2&&z+radius>bz-d/2&&z-radius<bz+d/2
+ const activeColliders=doorOpen?BLOCKS:[...BLOCKS,SEALED_DOOR]
+ const blockedAt=(x:number,z:number)=>activeColliders.some(o=>feet<o.h-.02&&feet>-.08&&overlap(x,z,o.x,o.z,o.w,o.d))
  let nx=clamp(oldX+velocity.current.x*dt,-6.15,6.15),nz=oldZ
- for(const o of BLOCKS)if(feet<o.h-.02&&feet>-.08&&overlap(nx,nz,o.x,o.z,o.w,o.d))nx=oldX
- if(feet<LEDGE.top-.02&&feet>LEDGE.top-1&&overlap(nx,nz,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d))nx=oldX
- camera.position.x=nx;nz=clamp(oldZ+velocity.current.z*dt,-7.1,7.1)
- for(const o of BLOCKS)if(feet<o.h-.02&&feet>-.08&&overlap(camera.position.x,nz,o.x,o.z,o.w,o.d))nz=oldZ
- const onLedge=feet>=LEDGE.top-.08&&overlap(camera.position.x,oldZ,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d)
- if(feet<LEDGE.top-.02&&!onLedge&&feet>LEDGE.top-1&&overlap(camera.position.x,nz,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d))nz=oldZ
+ // Resolve X and Z independently so the player can slide along furniture instead of sticking.
+ if(blockedAt(nx,oldZ))nx=oldX
+ if(feet<LEDGE.top-.02&&feet>LEDGE.top-1&&overlap(nx,oldZ,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d))nx=oldX
+ camera.position.x=nx
+ nz=clamp(oldZ+velocity.current.z*dt,-7.1,7.1)
+ if(blockedAt(nx,nz))nz=oldZ
+ const onLedge=feet>=LEDGE.top-.08&&overlap(nx,oldZ,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d)
+ if(feet<LEDGE.top-.02&&!onLedge&&feet>LEDGE.top-1&&overlap(nx,nz,LEDGE.x,LEDGE.z,LEDGE.w,LEDGE.d))nz=oldZ
  camera.position.z=nz
  if(k[b.jump]&&grounded.current){vy.current=6.35;grounded.current=false;keys.current[b.jump]=false}
  const previousFeet=camera.position.y-1.65;vy.current-=17*dt;camera.position.y+=vy.current*dt;let floor=0
@@ -83,7 +101,7 @@ export default function App(){
  const updateBinding=(action:Action,code:string)=>setBindings(old=>{const next={...old},other=Object.entries(next).find(([a,v])=>v===code&&a!==action)?.[0] as Action|undefined;if(other)next[other]=old[action];next[action]=code;localStorage.setItem('echo-controls',JSON.stringify(next));return next})
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(waitingFor){e.preventDefault();if(e.code==='Escape'){setWaitingFor(null);return}updateBinding(waitingFor,e.code);setWaitingFor(null);return}if(e.code===bindings.pause){if(screen==='playing'){e.preventDefault();pause()}else if(screen==='paused'){e.preventDefault();resume()}}if(screen==='playing'&&e.code===bindings.replay){e.preventDefault();replay()}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[bindings,screen,waitingFor,pause,replay])
  const settingsPanel=<section className="modal-panel settings-panel"><div className="panel-kicker">GAME OPTIONS</div><h2>SETTINGS</h2><p className="panel-subtitle">Select a control, then press the key you want to assign.</p><div className="binding-list">{ACTIONS.map(a=><div className="binding-row" key={a}><span>{LABEL[a]}</span><button className={waitingFor===a?'binding-key listening':''} onClick={()=>setWaitingFor(a)}>{waitingFor===a?'PRESS A KEY':keyName(bindings[a])}</button></div>)}</div><div className="panel-actions"><button className="subtle-button" onClick={()=>{setBindings(DEFAULT);localStorage.setItem('echo-controls',JSON.stringify(DEFAULT));setWaitingFor(null)}}>RESET DEFAULTS</button><button className="primary-button" onClick={()=>setScreen(settingsFrom)}>BACK</button></div></section>
- return <main className="game-shell"><Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]} onPointerDown={()=>{if(screen==='playing'&&document.pointerLockElement!==document.querySelector('canvas'))document.querySelector('canvas')?.requestPointerLock()}}><World solved={puzzleSolved}/><HospitalModels/><EchoCharacter pose={echoPose}/><Player active={screen==='playing'} bindings={bindings} echoRun={echoRun} setLiveRun={setLiveRun} setEchoPose={setEchoPose} restartToken={restartToken} setMapPosition={setMapPosition} onInteract={replay} onPuzzleSolved={()=>{setPuzzleSolved(true);setMessage('The pressure plate is held. The sealed door has opened. Move through it.')}} onVoiceZone={()=>{setMessage('A voice drifts from somewhere behind you…');if('speechSynthesis' in window){window.speechSynthesis.cancel();const lines=['Can you hear me?','They said we should keep talking to you.','I am right here.'];let delay=0;lines.forEach((line)=>{setTimeout(()=>{const u=new SpeechSynthesisUtterance(line);u.rate=.76;u.pitch=.82;u.volume=.42;window.speechSynthesis.speak(u)},delay);delay+=2600})}}}/></Canvas>
+ return <main className="game-shell"><Canvas shadows camera={{fov:76,near:.1,far:80}} dpr={[1,1.6]} onPointerDown={()=>{if(screen==='playing'&&document.pointerLockElement!==document.querySelector('canvas'))document.querySelector('canvas')?.requestPointerLock()}}><World solved={puzzleSolved}/><HospitalModels/><EchoCharacter pose={echoPose}/><Player active={screen==='playing'} doorOpen={puzzleSolved} bindings={bindings} echoRun={echoRun} setLiveRun={setLiveRun} setEchoPose={setEchoPose} restartToken={restartToken} setMapPosition={setMapPosition} onInteract={replay} onPuzzleSolved={()=>{setPuzzleSolved(true);setMessage('The pressure plate is held. The sealed door has opened. Move through it.')}} onVoiceZone={()=>{setMessage('A voice drifts from somewhere behind you…');if('speechSynthesis' in window){window.speechSynthesis.cancel();const lines=['Can you hear me?','They said we should keep talking to you.','I am right here.'];let delay=0;lines.forEach((line)=>{setTimeout(()=>{const u=new SpeechSynthesisUtterance(line);u.rate=.76;u.pitch=.82;u.volume=.42;window.speechSynthesis.speak(u)},delay);delay+=2600})}}}/></Canvas>
  {screen==='menu'&&<section className="title-screen menu-screen"><div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY</div><h1>ECHOES <span>OF</span> US</h1><div className="tagline">TOGETHER AGAIN</div><p className="intro-copy">Some moments refuse to disappear.</p><div className="menu-actions"><button className="primary-button" onClick={start}>PLAY <span>↗</span></button><button className="secondary-button" onClick={()=>openSettings('menu')}>SETTINGS</button></div><div className="title-foot">A story told in the spaces between memories</div></section>}
  {screen==='playing'&&<><div className="crosshair"><i/></div><MapPanel position={mapPosition}/><div className="hud-top"><span>CHAPTER 01</span><span>THE WARD</span></div><div className="echo-status"><span className={echoRun.length?'status-light active':'status-light'}/>{echoRun.length?'ECHO PRESENT':'RECORDING'}</div><div className="hud-bottom"><div className="objective"><span className="objective-dot"/>{message}</div><div className="controls-strip">{keyName(bindings.forward)}{keyName(bindings.left)}{keyName(bindings.back)}{keyName(bindings.right)} MOVE · {keyName(bindings.jump)} JUMP · {keyName(bindings.interact)} INTERACT · {keyName(bindings.replay)} REPLAY · {keyName(bindings.pause)} PAUSE</div></div><div className="game-actions"><button className="replay-button" onClick={replay}>↻ &nbsp; REPLAY LAST RUN</button><button className="pause-button" onClick={pause}>Ⅱ</button></div></>}
  {screen==='paused'&&<section className="overlay-screen"><div className="modal-panel"><div className="panel-kicker">CHAPTER 01 · THE ROOM</div><h2>PAUSED</h2><p className="panel-subtitle">Your current recording is preserved.</p><div className="stack-actions"><button className="primary-button" onClick={resume}>RESUME</button><button className="secondary-button" onClick={()=>openSettings('paused')}>SETTINGS</button><button className="secondary-button" onClick={()=>{replay();resume()}}>REPLAY LAST RUN</button><button className="text-button" onClick={()=>{document.exitPointerLock?.();setScreen('menu')}}>MAIN MENU</button></div></div></section>}
