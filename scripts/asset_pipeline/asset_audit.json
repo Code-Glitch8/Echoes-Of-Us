@@ -1,0 +1,2739 @@
+[
+  {
+    "file": "archive-desk.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/archive-desk.glb",
+    "kb": 387.4,
+    "verts": 1056,
+    "tris": 484,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.76,
+      0.0,
+      -0.39
+    ],
+    "bbox_max": [
+      0.76,
+      0.771,
+      0.39
+    ],
+    "size_m": [
+      1.52,
+      0.771,
+      0.78
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "crt-monitor.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/crt-monitor.glb",
+    "kb": 419.3,
+    "verts": 832,
+    "tris": 454,
+    "materials": 4,
+    "images": 11,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.23,
+      0.0,
+      -0.3
+    ],
+    "bbox_max": [
+      0.23,
+      0.46,
+      0.183
+    ],
+    "size_m": [
+      0.46,
+      0.46,
+      0.483
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "desk-lamp.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/desk-lamp.glb",
+    "kb": 168.6,
+    "verts": 467,
+    "tris": 644,
+    "materials": 3,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.1,
+      0.0,
+      -0.099
+    ],
+    "bbox_max": [
+      0.264,
+      0.455,
+      0.145
+    ],
+    "size_m": [
+      0.364,
+      0.455,
+      0.244
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "filing-cabinet.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/filing-cabinet.glb",
+    "kb": 252.2,
+    "verts": 2452,
+    "tris": 1148,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.25,
+      0.0,
+      -0.32
+    ],
+    "bbox_max": [
+      0.25,
+      1.34,
+      0.362
+    ],
+    "size_m": [
+      0.5,
+      1.34,
+      0.682
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "office-chair.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/office-chair.glb",
+    "kb": 726.9,
+    "verts": 748,
+    "tris": 548,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.249,
+      0.0,
+      -0.287
+    ],
+    "bbox_max": [
+      0.302,
+      0.947,
+      0.287
+    ],
+    "size_m": [
+      0.551,
+      0.947,
+      0.574
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "old-computer.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/old-computer.glb",
+    "kb": 281.3,
+    "verts": 576,
+    "tris": 264,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.23,
+      0.0,
+      -0.2
+    ],
+    "bbox_max": [
+      0.23,
+      0.14,
+      0.401
+    ],
+    "size_m": [
+      0.46,
+      0.14,
+      0.601
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "photo-frame-a.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/photo-frame-a.glb",
+    "kb": 207.4,
+    "verts": 484,
+    "tris": 222,
+    "materials": 2,
+    "images": 4,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.12,
+      0.0,
+      -0.091
+    ],
+    "bbox_max": [
+      0.12,
+      0.298,
+      0.037
+    ],
+    "size_m": [
+      0.24,
+      0.298,
+      0.128
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "photo-frame-b.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/photo-frame-b.glb",
+    "kb": 207.7,
+    "verts": 484,
+    "tris": 222,
+    "materials": 2,
+    "images": 4,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.12,
+      0.0,
+      -0.091
+    ],
+    "bbox_max": [
+      0.12,
+      0.298,
+      0.037
+    ],
+    "size_m": [
+      0.24,
+      0.298,
+      0.128
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "tape-recorder.glb",
+    "category": "archive",
+    "rel_path": "assets/models/archive/tape-recorder.glb",
+    "kb": 471.2,
+    "verts": 1176,
+    "tris": 788,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Spin"
+    ],
+    "bbox_min": [
+      -0.22,
+      0.0,
+      -0.17
+    ],
+    "bbox_max": [
+      0.22,
+      0.178,
+      0.17
+    ],
+    "size_m": [
+      0.44,
+      0.178,
+      0.34
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "echo-character.glb",
+    "category": "characters",
+    "rel_path": "assets/models/characters/echo-character.glb",
+    "kb": 3657.3,
+    "verts": 15441,
+    "tris": 16328,
+    "materials": 8,
+    "images": 25,
+    "skins": 1,
+    "joints": 17,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run",
+      "TurnLeft",
+      "TurnRight",
+      "LookAround",
+      "Interact",
+      "Crouch"
+    ],
+    "bbox_min": [
+      -0.655,
+      0.0,
+      -0.184
+    ],
+    "bbox_max": [
+      0.674,
+      1.8,
+      0.178
+    ],
+    "size_m": [
+      1.329,
+      1.8,
+      0.362
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "player-character.glb",
+    "category": "characters",
+    "rel_path": "assets/models/characters/player-character.glb",
+    "kb": 3657.0,
+    "verts": 15441,
+    "tris": 16328,
+    "materials": 8,
+    "images": 25,
+    "skins": 1,
+    "joints": 17,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run",
+      "TurnLeft",
+      "TurnRight",
+      "LookAround",
+      "Interact",
+      "Crouch"
+    ],
+    "bbox_min": [
+      -0.655,
+      0.0,
+      -0.184
+    ],
+    "bbox_max": [
+      0.674,
+      1.8,
+      0.178
+    ],
+    "size_m": [
+      1.329,
+      1.8,
+      0.362
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "player-fp-arms.glb",
+    "category": "characters",
+    "rel_path": "assets/models/characters/player-fp-arms.glb",
+    "kb": 1763.7,
+    "verts": 3352,
+    "tris": 5024,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Interact"
+    ],
+    "bbox_min": [
+      -0.361,
+      -0.4,
+      -0.503
+    ],
+    "bbox_max": [
+      0.361,
+      -0.198,
+      0.117
+    ],
+    "size_m": [
+      0.723,
+      0.202,
+      0.62
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "bookshelf.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/bookshelf.glb",
+    "kb": 373.3,
+    "verts": 1152,
+    "tris": 528,
+    "materials": 2,
+    "images": 4,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.56,
+      0.0,
+      -0.17
+    ],
+    "bbox_max": [
+      0.56,
+      1.96,
+      0.17
+    ],
+    "size_m": [
+      1.12,
+      1.96,
+      0.34
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "coffee-table.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/coffee-table.glb",
+    "kb": 350.0,
+    "verts": 576,
+    "tris": 264,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.59,
+      0.0,
+      -0.32
+    ],
+    "bbox_max": [
+      0.59,
+      0.463,
+      0.32
+    ],
+    "size_m": [
+      1.18,
+      0.463,
+      0.64
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "dining-table.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/dining-table.glb",
+    "kb": 350.0,
+    "verts": 576,
+    "tris": 264,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.88,
+      0.0,
+      -0.47
+    ],
+    "bbox_max": [
+      0.88,
+      0.785,
+      0.47
+    ],
+    "size_m": [
+      1.76,
+      0.785,
+      0.94
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "domestic-bed.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/domestic-bed.glb",
+    "kb": 1801.0,
+    "verts": 1044,
+    "tris": 1296,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.86,
+      0.0,
+      -1.06
+    ],
+    "bbox_max": [
+      0.86,
+      0.96,
+      1.04
+    ],
+    "size_m": [
+      1.72,
+      0.96,
+      2.1
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "domestic-chair.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/domestic-chair.glb",
+    "kb": 1075.6,
+    "verts": 768,
+    "tris": 352,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.22,
+      0.0,
+      -0.22
+    ],
+    "bbox_max": [
+      0.22,
+      0.92,
+      0.22
+    ],
+    "size_m": [
+      0.44,
+      0.92,
+      0.44
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "floor-lamp.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/floor-lamp.glb",
+    "kb": 77.4,
+    "verts": 260,
+    "tris": 296,
+    "materials": 2,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.24,
+      0.0,
+      -0.24
+    ],
+    "bbox_max": [
+      0.24,
+      1.68,
+      0.24
+    ],
+    "size_m": [
+      0.48,
+      1.68,
+      0.48
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "kitchen-counter.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/kitchen-counter.glb",
+    "kb": 582.0,
+    "verts": 1383,
+    "tris": 908,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.97,
+      0.0,
+      -0.34
+    ],
+    "bbox_max": [
+      0.97,
+      1.239,
+      0.358
+    ],
+    "size_m": [
+      1.94,
+      1.239,
+      0.698
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "sofa.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/sofa.glb",
+    "kb": 1279.5,
+    "verts": 1136,
+    "tris": 600,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.08,
+      0.0,
+      -0.44
+    ],
+    "bbox_max": [
+      1.08,
+      0.9,
+      0.44
+    ],
+    "size_m": [
+      2.16,
+      0.9,
+      0.88
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "woven-rug.glb",
+    "category": "domestic",
+    "rel_path": "assets/models/domestic/woven-rug.glb",
+    "kb": 113.1,
+    "verts": 96,
+    "tris": 44,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.425,
+      0.0,
+      -1.025
+    ],
+    "bbox_max": [
+      1.425,
+      0.014,
+      1.025
+    ],
+    "size_m": [
+      2.85,
+      0.014,
+      2.05
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "ceiling-light-fluorescent.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/ceiling-light-fluorescent.glb",
+    "kb": 271.2,
+    "verts": 1576,
+    "tris": 788,
+    "materials": 3,
+    "images": 8,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.855,
+      -0.155,
+      -0.25
+    ],
+    "bbox_max": [
+      0.855,
+      0.001,
+      0.25
+    ],
+    "size_m": [
+      1.71,
+      0.155,
+      0.5
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "ceiling-panel-module.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/ceiling-panel-module.glb",
+    "kb": 1197.8,
+    "verts": 984,
+    "tris": 452,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.02,
+      -0.018,
+      -2.02
+    ],
+    "bbox_max": [
+      2.02,
+      0.06,
+      2.02
+    ],
+    "size_m": [
+      4.04,
+      0.078,
+      4.04
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "decal-grime-puddle.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/decal-grime-puddle.glb",
+    "kb": 108.4,
+    "verts": 4,
+    "tris": 2,
+    "materials": 1,
+    "images": 1,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.9,
+      -0.0,
+      -0.9
+    ],
+    "bbox_max": [
+      0.9,
+      0.0,
+      0.9
+    ],
+    "size_m": [
+      1.8,
+      0.0,
+      1.8
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "decal-scuff-marks.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/decal-scuff-marks.glb",
+    "kb": 114.2,
+    "verts": 4,
+    "tris": 2,
+    "materials": 1,
+    "images": 1,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.1,
+      -0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      1.1,
+      0.0,
+      0.6
+    ],
+    "size_m": [
+      2.2,
+      0.0,
+      1.2
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "decal-water-leak.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/decal-water-leak.glb",
+    "kb": 103.7,
+    "verts": 4,
+    "tris": 2,
+    "materials": 1,
+    "images": 1,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.7,
+      -1.1,
+      0.0
+    ],
+    "bbox_max": [
+      0.7,
+      1.1,
+      0.0
+    ],
+    "size_m": [
+      1.4,
+      2.2,
+      0.0
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "door-standard.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/door-standard.glb",
+    "kb": 1388.2,
+    "verts": 2020,
+    "tris": 1096,
+    "materials": 5,
+    "images": 15,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.605,
+      0.0,
+      -0.091
+    ],
+    "bbox_max": [
+      0.605,
+      2.33,
+      0.091
+    ],
+    "size_m": [
+      1.21,
+      2.33,
+      0.182
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "electrical-panel.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/electrical-panel.glb",
+    "kb": 260.2,
+    "verts": 972,
+    "tris": 582,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.29,
+      -0.41,
+      0.0
+    ],
+    "bbox_max": [
+      0.29,
+      1.755,
+      0.196
+    ],
+    "size_m": [
+      0.58,
+      2.165,
+      0.196
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "emergency-light.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/emergency-light.glb",
+    "kb": 240.2,
+    "verts": 716,
+    "tris": 348,
+    "materials": 3,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.16,
+      -0.09,
+      -0.0
+    ],
+    "bbox_max": [
+      0.205,
+      0.09,
+      0.105
+    ],
+    "size_m": [
+      0.365,
+      0.18,
+      0.106
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "floor-tile-module.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/floor-tile-module.glb",
+    "kb": 461.3,
+    "verts": 24,
+    "tris": 12,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.0,
+      -0.12,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.0,
+      2.0
+    ],
+    "size_m": [
+      4.0,
+      0.12,
+      4.0
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "raised-ledge.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/raised-ledge.glb",
+    "kb": 941.3,
+    "verts": 4188,
+    "tris": 2432,
+    "materials": 5,
+    "images": 15,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.198,
+      0.0,
+      -1.564
+    ],
+    "bbox_max": [
+      2.114,
+      3.12,
+      1.564
+    ],
+    "size_m": [
+      4.312,
+      3.12,
+      3.128
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "ventilation-grille.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/ventilation-grille.glb",
+    "kb": 457.2,
+    "verts": 1512,
+    "tris": 756,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.36,
+      -0.22,
+      0.0
+    ],
+    "bbox_max": [
+      0.36,
+      0.22,
+      0.038
+    ],
+    "size_m": [
+      0.72,
+      0.44,
+      0.038
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-corner-inner.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/wall-corner-inner.glb",
+    "kb": 494.4,
+    "verts": 768,
+    "tris": 352,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.21,
+      0.0,
+      -0.21
+    ],
+    "bbox_max": [
+      0.21,
+      6.5,
+      0.21
+    ],
+    "size_m": [
+      0.42,
+      6.5,
+      0.42
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-damaged-4m.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/wall-damaged-4m.glb",
+    "kb": 1252.6,
+    "verts": 820,
+    "tris": 378,
+    "materials": 6,
+    "images": 16,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -0.197
+    ],
+    "bbox_max": [
+      2.0,
+      6.5,
+      0.197
+    ],
+    "size_m": [
+      4.0,
+      6.5,
+      0.394
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-door-frame.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/wall-door-frame.glb",
+    "kb": 1114.4,
+    "verts": 1104,
+    "tris": 508,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.51,
+      0.0,
+      -0.21
+    ],
+    "bbox_max": [
+      1.51,
+      6.5,
+      0.21
+    ],
+    "size_m": [
+      3.02,
+      6.5,
+      0.42
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-handrail.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/wall-handrail.glb",
+    "kb": 259.3,
+    "verts": 991,
+    "tris": 1332,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.34,
+      -0.038,
+      -0.003
+    ],
+    "bbox_max": [
+      1.34,
+      0.038,
+      0.12
+    ],
+    "size_m": [
+      2.68,
+      0.076,
+      0.123
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-modular-4m.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/wall-modular-4m.glb",
+    "kb": 877.1,
+    "verts": 816,
+    "tris": 376,
+    "materials": 5,
+    "images": 15,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -0.197
+    ],
+    "bbox_max": [
+      2.0,
+      6.5,
+      0.197
+    ],
+    "size_m": [
+      4.0,
+      6.5,
+      0.394
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-pipes-module.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/wall-pipes-module.glb",
+    "kb": 546.1,
+    "verts": 2363,
+    "tris": 1888,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.0,
+      -0.2,
+      0.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.24,
+      0.205
+    ],
+    "size_m": [
+      4.0,
+      0.44,
+      0.205
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "window-frosted.glb",
+    "category": "environment",
+    "rel_path": "assets/models/environment/window-frosted.glb",
+    "kb": 1058.1,
+    "verts": 796,
+    "tris": 366,
+    "materials": 4,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.28,
+      -0.945,
+      -0.02
+    ],
+    "bbox_max": [
+      1.28,
+      0.875,
+      0.2
+    ],
+    "size_m": [
+      2.56,
+      1.819,
+      0.22
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "abandoned-iv-stand.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/abandoned-iv-stand.glb",
+    "kb": 564.4,
+    "verts": 3086,
+    "tris": 4244,
+    "materials": 5,
+    "images": 10,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.27,
+      0.0,
+      -0.316
+    ],
+    "bbox_max": [
+      0.332,
+      2.06,
+      0.316
+    ],
+    "size_m": [
+      0.602,
+      2.06,
+      0.632
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "adjustable-hospital-bed.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/adjustable-hospital-bed.glb",
+    "kb": 1736.3,
+    "verts": 18226,
+    "tris": 19814,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.465,
+      -0.547,
+      -0.939
+    ],
+    "bbox_max": [
+      0.466,
+      0.547,
+      0.94
+    ],
+    "size_m": [
+      0.93,
+      1.094,
+      1.879
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "hospital-bedside-cabinet.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/hospital-bedside-cabinet.glb",
+    "kb": 1386.5,
+    "verts": 15436,
+    "tris": 19064,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.951,
+      -0.783,
+      -0.481
+    ],
+    "bbox_max": [
+      0.952,
+      0.783,
+      0.473
+    ],
+    "size_m": [
+      1.903,
+      1.566,
+      0.954
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "hospital-patient-monitor.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/hospital-patient-monitor.glb",
+    "kb": 1121.4,
+    "verts": 12002,
+    "tris": 19174,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.952,
+      -0.935,
+      -0.83
+    ],
+    "bbox_max": [
+      0.951,
+      0.908,
+      0.825
+    ],
+    "size_m": [
+      1.903,
+      1.843,
+      1.655
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "hospital-privacy-screen.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/hospital-privacy-screen.glb",
+    "kb": 1459.6,
+    "verts": 16667,
+    "tris": 19390,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.849,
+      -0.948,
+      -0.651
+    ],
+    "bbox_max": [
+      0.849,
+      0.95,
+      0.052
+    ],
+    "size_m": [
+      1.698,
+      1.898,
+      0.704
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "hospital-waiting-room-chairs.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/hospital-waiting-room-chairs.glb",
+    "kb": 1768.7,
+    "verts": 15008,
+    "tris": 19812,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.956,
+      -0.363,
+      -0.257
+    ],
+    "bbox_max": [
+      0.956,
+      0.36,
+      0.266
+    ],
+    "size_m": [
+      1.912,
+      0.723,
+      0.523
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "hospital-wheelchair.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/hospital-wheelchair.glb",
+    "kb": 1199.5,
+    "verts": 7624,
+    "tris": 10780,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.354,
+      0.0,
+      -0.445
+    ],
+    "bbox_max": [
+      0.354,
+      1.008,
+      0.53
+    ],
+    "size_m": [
+      0.707,
+      1.008,
+      0.975
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "medical-crash-cart.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/medical-crash-cart.glb",
+    "kb": 1697.0,
+    "verts": 16152,
+    "tris": 19942,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.704,
+      -0.952,
+      -0.418
+    ],
+    "bbox_max": [
+      0.696,
+      0.945,
+      0.419
+    ],
+    "size_m": [
+      1.4,
+      1.896,
+      0.837
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "mobility-walker-frame.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/mobility-walker-frame.glb",
+    "kb": 1496.4,
+    "verts": 16386,
+    "tris": 18768,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.589,
+      -0.95,
+      -0.702
+    ],
+    "bbox_max": [
+      0.589,
+      0.932,
+      0.702
+    ],
+    "size_m": [
+      1.178,
+      1.882,
+      1.403
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "shelf-unit.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/shelf-unit.glb",
+    "kb": 270.1,
+    "verts": 2016,
+    "tris": 924,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.597,
+      0.0,
+      -0.228
+    ],
+    "bbox_max": [
+      0.597,
+      1.88,
+      0.23
+    ],
+    "size_m": [
+      1.195,
+      1.88,
+      0.457
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "side-table.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/side-table.glb",
+    "kb": 642.6,
+    "verts": 1440,
+    "tris": 836,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.365,
+      0.0,
+      -0.235
+    ],
+    "bbox_max": [
+      0.485,
+      0.881,
+      0.235
+    ],
+    "size_m": [
+      0.85,
+      0.881,
+      0.47
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "storage-cabinet.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/storage-cabinet.glb",
+    "kb": 1318.5,
+    "verts": 2596,
+    "tris": 1216,
+    "materials": 5,
+    "images": 15,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.53,
+      0.0,
+      -0.24
+    ],
+    "bbox_max": [
+      0.53,
+      1.92,
+      0.258
+    ],
+    "size_m": [
+      1.06,
+      1.92,
+      0.498
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "waste-bin.glb",
+    "category": "furniture",
+    "rel_path": "assets/models/furniture/waste-bin.glb",
+    "kb": 1032.3,
+    "verts": 984,
+    "tris": 1140,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.164,
+      0.0,
+      -0.178
+    ],
+    "bbox_max": [
+      0.164,
+      0.52,
+      0.213
+    ],
+    "size_m": [
+      0.328,
+      0.52,
+      0.391
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "bandage-rolls.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/bandage-rolls.glb",
+    "kb": 838.4,
+    "verts": 454,
+    "tris": 512,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.087,
+      0.0,
+      -0.042
+    ],
+    "bbox_max": [
+      0.256,
+      0.101,
+      0.123
+    ],
+    "size_m": [
+      0.343,
+      0.101,
+      0.165
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "blood-pressure-monitor.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/blood-pressure-monitor.glb",
+    "kb": 1089.0,
+    "verts": 783,
+    "tris": 1062,
+    "materials": 5,
+    "images": 13,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.12,
+      0.0,
+      -0.087
+    ],
+    "bbox_max": [
+      0.178,
+      0.103,
+      0.119
+    ],
+    "size_m": [
+      0.298,
+      0.103,
+      0.206
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "clipboard.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/clipboard.glb",
+    "kb": 297.1,
+    "verts": 315,
+    "tris": 282,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.12,
+      0.0,
+      -0.177
+    ],
+    "bbox_max": [
+      0.12,
+      0.025,
+      0.165
+    ],
+    "size_m": [
+      0.24,
+      0.025,
+      0.342
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "curtain-rail-set.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/curtain-rail-set.glb",
+    "kb": 884.5,
+    "verts": 2233,
+    "tris": 3524,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.3,
+      0.0,
+      -0.087
+    ],
+    "bbox_max": [
+      1.3,
+      3.04,
+      0.087
+    ],
+    "size_m": [
+      2.6,
+      3.04,
+      0.174
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "disposable-gloves.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/disposable-gloves.glb",
+    "kb": 280.3,
+    "verts": 434,
+    "tris": 488,
+    "materials": 3,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.12,
+      0.0,
+      -0.062
+    ],
+    "bbox_max": [
+      0.12,
+      0.161,
+      0.088
+    ],
+    "size_m": [
+      0.24,
+      0.161,
+      0.15
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "electrical-socket.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/electrical-socket.glb",
+    "kb": 378.6,
+    "verts": 1000,
+    "tris": 524,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.07,
+      -0.052,
+      0.0
+    ],
+    "bbox_max": [
+      0.178,
+      0.072,
+      0.031
+    ],
+    "size_m": [
+      0.248,
+      0.125,
+      0.031
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "exposed-cable-bundle.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/exposed-cable-bundle.glb",
+    "kb": 444.7,
+    "verts": 1317,
+    "tris": 1612,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.28,
+      -0.321,
+      0.0
+    ],
+    "bbox_max": [
+      1.28,
+      0.08,
+      0.119
+    ],
+    "size_m": [
+      2.56,
+      0.401,
+      0.119
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "fire-extinguisher.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/fire-extinguisher.glb",
+    "kb": 583.7,
+    "verts": 829,
+    "tris": 926,
+    "materials": 4,
+    "images": 10,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.102,
+      0.0,
+      -0.085
+    ],
+    "bbox_max": [
+      0.127,
+      0.632,
+      0.085
+    ],
+    "size_m": [
+      0.23,
+      0.632,
+      0.17
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "fire-safety-sign.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/fire-safety-sign.glb",
+    "kb": 75.7,
+    "verts": 100,
+    "tris": 46,
+    "materials": 2,
+    "images": 5,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.23,
+      -0.11,
+      0.0
+    ],
+    "bbox_max": [
+      0.23,
+      0.11,
+      0.067
+    ],
+    "size_m": [
+      0.46,
+      0.22,
+      0.067
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "intercom-speaker.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/intercom-speaker.glb",
+    "kb": 291.4,
+    "verts": 1012,
+    "tris": 488,
+    "materials": 3,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.12,
+      -0.15,
+      0.0
+    ],
+    "bbox_max": [
+      0.12,
+      0.15,
+      0.067
+    ],
+    "size_m": [
+      0.24,
+      0.3,
+      0.067
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "medical-bottles.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/medical-bottles.glb",
+    "kb": 356.8,
+    "verts": 619,
+    "tris": 744,
+    "materials": 5,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.125,
+      0.0,
+      -0.078
+    ],
+    "bbox_max": [
+      0.127,
+      0.203,
+      0.077
+    ],
+    "size_m": [
+      0.252,
+      0.203,
+      0.155
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "medical-supply-box.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/medical-supply-box.glb",
+    "kb": 189.0,
+    "verts": 296,
+    "tris": 136,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.213,
+      0.0,
+      -0.16
+    ],
+    "bbox_max": [
+      0.213,
+      0.4,
+      0.163
+    ],
+    "size_m": [
+      0.426,
+      0.4,
+      0.323
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "medical-tray.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/medical-tray.glb",
+    "kb": 836.2,
+    "verts": 929,
+    "tris": 616,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.19,
+      0.0,
+      -0.13
+    ],
+    "bbox_max": [
+      0.19,
+      0.032,
+      0.268
+    ],
+    "size_m": [
+      0.38,
+      0.032,
+      0.398
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "medicine-packaging.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/medicine-packaging.glb",
+    "kb": 185.4,
+    "verts": 608,
+    "tris": 472,
+    "materials": 4,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.118,
+      0.0,
+      -0.064
+    ],
+    "bbox_max": [
+      0.112,
+      0.088,
+      0.091
+    ],
+    "size_m": [
+      0.23,
+      0.088,
+      0.154
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "noticeboard.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/noticeboard.glb",
+    "kb": 275.0,
+    "verts": 484,
+    "tris": 222,
+    "materials": 2,
+    "images": 4,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.72,
+      -0.39,
+      0.0
+    ],
+    "bbox_max": [
+      0.72,
+      0.39,
+      0.069
+    ],
+    "size_m": [
+      1.44,
+      0.78,
+      0.069
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "paper-files-folder.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/paper-files-folder.glb",
+    "kb": 221.6,
+    "verts": 684,
+    "tris": 314,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.134,
+      0.0,
+      -0.182
+    ],
+    "bbox_max": [
+      0.134,
+      0.062,
+      0.17
+    ],
+    "size_m": [
+      0.267,
+      0.062,
+      0.352
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "patient-chart.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/patient-chart.glb",
+    "kb": 240.3,
+    "verts": 616,
+    "tris": 762,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.142,
+      0.0,
+      -0.17
+    ],
+    "bbox_max": [
+      0.149,
+      0.035,
+      0.17
+    ],
+    "size_m": [
+      0.291,
+      0.035,
+      0.34
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "personal-belongings.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/personal-belongings.glb",
+    "kb": 1567.2,
+    "verts": 1765,
+    "tris": 2014,
+    "materials": 6,
+    "images": 16,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.42,
+      0.0,
+      -0.162
+    ],
+    "bbox_max": [
+      0.389,
+      0.332,
+      0.151
+    ],
+    "size_m": [
+      0.809,
+      0.332,
+      0.313
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "pillow-and-blanket.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/pillow-and-blanket.glb",
+    "kb": 1472.5,
+    "verts": 1002,
+    "tris": 1412,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.336,
+      0.0,
+      -0.301
+    ],
+    "bbox_max": [
+      0.336,
+      0.152,
+      0.502
+    ],
+    "size_m": [
+      0.673,
+      0.152,
+      0.804
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "stethoscope.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/stethoscope.glb",
+    "kb": 328.6,
+    "verts": 1195,
+    "tris": 1828,
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.148,
+      0.0,
+      -0.153
+    ],
+    "bbox_max": [
+      0.148,
+      0.021,
+      0.188
+    ],
+    "size_m": [
+      0.296,
+      0.021,
+      0.341
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-clock.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/wall-clock.glb",
+    "kb": 581.7,
+    "verts": 1043,
+    "tris": 1260,
+    "materials": 5,
+    "images": 10,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Tick"
+    ],
+    "bbox_min": [
+      -0.216,
+      -0.216,
+      0.0
+    ],
+    "bbox_max": [
+      0.216,
+      0.216,
+      0.07
+    ],
+    "size_m": [
+      0.432,
+      0.432,
+      0.07
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-control-panel.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/wall-control-panel.glb",
+    "kb": 264.7,
+    "verts": 871,
+    "tris": 1198,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.43,
+      -0.21,
+      0.0
+    ],
+    "bbox_max": [
+      0.43,
+      0.21,
+      0.113
+    ],
+    "size_m": [
+      0.86,
+      0.42,
+      0.113
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "wall-dispenser.glb",
+    "category": "medical",
+    "rel_path": "assets/models/medical/wall-dispenser.glb",
+    "kb": 166.2,
+    "verts": 332,
+    "tris": 172,
+    "materials": 3,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.07,
+      -0.163,
+      0.0
+    ],
+    "bbox_max": [
+      0.07,
+      0.14,
+      0.122
+    ],
+    "size_m": [
+      0.14,
+      0.303,
+      0.122
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "control-conduit.glb",
+    "category": "puzzle",
+    "rel_path": "assets/models/puzzle/control-conduit.glb",
+    "kb": 462.8,
+    "verts": 1826,
+    "tris": 1804,
+    "materials": 3,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -2.42,
+      -0.072,
+      -7.233
+    ],
+    "bbox_max": [
+      1.998,
+      3.805,
+      -2.78
+    ],
+    "size_m": [
+      4.418,
+      3.876,
+      4.453
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "door-control-panel.glb",
+    "category": "puzzle",
+    "rel_path": "assets/models/puzzle/door-control-panel.glb",
+    "kb": 643.3,
+    "verts": 1413,
+    "tris": 1006,
+    "materials": 7,
+    "images": 15,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Locked",
+      "Unlock"
+    ],
+    "bbox_min": [
+      -0.3,
+      -0.38,
+      0.0
+    ],
+    "bbox_max": [
+      0.23,
+      0.31,
+      0.201
+    ],
+    "size_m": [
+      0.53,
+      0.69,
+      0.201
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "hold-switch.glb",
+    "category": "puzzle",
+    "rel_path": "assets/models/puzzle/hold-switch.glb",
+    "kb": 307.0,
+    "verts": 609,
+    "tris": 680,
+    "materials": 4,
+    "images": 9,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Idle",
+      "Activate"
+    ],
+    "bbox_min": [
+      -0.21,
+      0.0,
+      -0.21
+    ],
+    "bbox_max": [
+      0.21,
+      1.286,
+      0.236
+    ],
+    "size_m": [
+      0.42,
+      1.286,
+      0.446
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "memory-anchor.glb",
+    "category": "puzzle",
+    "rel_path": "assets/models/puzzle/memory-anchor.glb",
+    "kb": 237.4,
+    "verts": 800,
+    "tris": 1296,
+    "materials": 3,
+    "images": 6,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.62,
+      0.0,
+      -0.62
+    ],
+    "bbox_max": [
+      0.62,
+      0.059,
+      0.62
+    ],
+    "size_m": [
+      1.24,
+      0.059,
+      1.24
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "pressure-plate.glb",
+    "category": "puzzle",
+    "rel_path": "assets/models/puzzle/pressure-plate.glb",
+    "kb": 939.2,
+    "verts": 2112,
+    "tris": 1216,
+    "materials": 6,
+    "images": 15,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Idle",
+      "Depress",
+      "Release"
+    ],
+    "bbox_min": [
+      -0.68,
+      -0.0,
+      -0.71
+    ],
+    "bbox_max": [
+      0.68,
+      0.112,
+      0.58
+    ],
+    "size_m": [
+      1.36,
+      0.113,
+      1.29
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "sealed-door.glb",
+    "category": "puzzle",
+    "rel_path": "assets/models/puzzle/sealed-door.glb",
+    "kb": 1979.4,
+    "verts": 5259,
+    "tris": 2916,
+    "materials": 7,
+    "images": 18,
+    "skins": 0,
+    "joints": 0,
+    "animations": [
+      "Closed",
+      "Open",
+      "Close"
+    ],
+    "bbox_min": [
+      -1.54,
+      -0.02,
+      -0.18
+    ],
+    "bbox_max": [
+      1.54,
+      3.66,
+      0.235
+    ],
+    "size_m": [
+      3.08,
+      3.68,
+      0.415
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "indoor-plant.glb",
+    "category": "waiting",
+    "rel_path": "assets/models/waiting/indoor-plant.glb",
+    "kb": 678.3,
+    "verts": 944,
+    "tris": 1294,
+    "materials": 4,
+    "images": 10,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.401,
+      0.0,
+      -0.372
+    ],
+    "bbox_max": [
+      0.371,
+      1.436,
+      0.398
+    ],
+    "size_m": [
+      0.772,
+      1.436,
+      0.77
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "magazine-table.glb",
+    "category": "waiting",
+    "rel_path": "assets/models/waiting/magazine-table.glb",
+    "kb": 355.8,
+    "verts": 560,
+    "tris": 336,
+    "materials": 3,
+    "images": 7,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.46,
+      0.0,
+      -0.28
+    ],
+    "bbox_max": [
+      0.46,
+      0.492,
+      0.28
+    ],
+    "size_m": [
+      0.92,
+      0.492,
+      0.56
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "old-television.glb",
+    "category": "waiting",
+    "rel_path": "assets/models/waiting/old-television.glb",
+    "kb": 665.9,
+    "verts": 484,
+    "tris": 222,
+    "materials": 3,
+    "images": 8,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.38,
+      0.0,
+      -0.24
+    ],
+    "bbox_max": [
+      0.38,
+      0.56,
+      0.25
+    ],
+    "size_m": [
+      0.76,
+      0.56,
+      0.49
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "reception-desk.glb",
+    "category": "waiting",
+    "rel_path": "assets/models/waiting/reception-desk.glb",
+    "kb": 1112.6,
+    "verts": 696,
+    "tris": 320,
+    "materials": 4,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -1.24,
+      0.0,
+      -0.41
+    ],
+    "bbox_max": [
+      1.24,
+      1.77,
+      0.41
+    ],
+    "size_m": [
+      2.48,
+      1.77,
+      0.82
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "vending-machine.glb",
+    "category": "waiting",
+    "rel_path": "assets/models/waiting/vending-machine.glb",
+    "kb": 229.1,
+    "verts": 196,
+    "tris": 90,
+    "materials": 3,
+    "images": 8,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.51,
+      0.0,
+      -0.39
+    ],
+    "bbox_max": [
+      0.51,
+      1.92,
+      0.415
+    ],
+    "size_m": [
+      1.02,
+      1.92,
+      0.805
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  },
+  {
+    "file": "water-dispenser.glb",
+    "category": "waiting",
+    "rel_path": "assets/models/waiting/water-dispenser.glb",
+    "kb": 474.5,
+    "verts": 441,
+    "tris": 432,
+    "materials": 5,
+    "images": 12,
+    "skins": 0,
+    "joints": 0,
+    "animations": [],
+    "bbox_min": [
+      -0.17,
+      0.0,
+      -0.18
+    ],
+    "bbox_max": [
+      0.17,
+      1.44,
+      0.24
+    ],
+    "size_m": [
+      0.34,
+      1.44,
+      0.42
+    ],
+    "has_normals": true,
+    "has_uvs": true,
+    "extensions": []
+  }
+]

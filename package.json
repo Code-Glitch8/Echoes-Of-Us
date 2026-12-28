@@ -5,10 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "predev": "node scripts/download-assets.mjs",
     "assets:download": "node scripts/download-assets.mjs",
+    "assets:rebuild": "py -3 scripts/asset_pipeline/run_all.py",
     "build": "tsc -b && vite build",
-    "prebuild": "node scripts/download-assets.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
