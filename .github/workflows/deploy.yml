@@ -26,8 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Download CC0 game assets
-        run: npx --yes --package=https://www.getcarve.app/developers/models/carve-models-0.25.0.tgz carve-models add hospital-bed --framework r3f
+      - name: Download and validate free 3D models
+        run: npm run assets:download
       - name: Build game
         run: npm run build
       - name: Configure Pages
