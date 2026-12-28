@@ -8,8 +8,6 @@ export type EchoPose = { t:number; x:number; y:number; z:number; yaw:number; pit
 const steel = '#829397'
 const brightSteel = '#c1cccd'
 const darkSteel = '#42545a'
-const porcelain = '#e6e9e4'
-const blueFabric = '#d7e3e3'
 
 function Pipe({ from, to, radius = 0.025, color = steel }: { from:[number,number,number]; to:[number,number,number]; radius?:number; color?:string }) {
   const a = new THREE.Vector3(...from)
