@@ -11,7 +11,7 @@ The development and deployment asset downloader stores each model in `public/mod
 - **Hospital Waiting Room Chairs** — Mint, CC0 1.0. https://mint.gg/free-3d-models/hospital-waiting-room-chairs
 - **Wheelchair** — Tevy, CC0 1.0. https://tevy.dev/models/wheelchair
 - **Medical Crash Cart** — Mint, CC0 1.0. https://mint.gg/free-3d-models/medical-crash-cart
-- **Medical Oxygen Cylinder** — Mint, CC0 1.0. https://mint.gg/free-3d-models/medical-oxygen-cylinder
+- **Three-shelf Medical Supply Cart** — Innerscene, CC0. https://www.innerscene.com/tools/library/3d-parts/three-shelf-medical-supply-cart-45cc326c
 - **Abandoned IV Stand** — Tevy, CC0 1.0. https://tevy.dev/models/abandoned-iv-stand
 
 All listed prop models are released under CC0 1.0 and may be used, modified and redistributed without attribution. The downloader validates GLB signatures and byte lengths before saving the assets.
