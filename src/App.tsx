@@ -84,7 +84,8 @@ function Player({active,bindings,echoRun,setLiveRun,setEchoPose,restartToken,set
  if(sample.current>=.05){sample.current=0;const p:Pose={t:elapsed.current-runStart.current,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:yaw.current,pitch:pitch.current};runRef.current=[...runRef.current,p];setLiveRun(runRef.current)}
  if(mapTick.current>.12){mapTick.current=0;setMapPosition({x:camera.position.x,z:camera.position.z})}
  if(echoRef.current.length>1){const arr=echoRef.current,dur=arr[arr.length-1].t;echoTime.current=Math.min(echoTime.current+dt,dur);let i=0;while(i<arr.length-2&&arr[i+1].t<echoTime.current)i++;const a=arr[i],bb=arr[Math.min(i+1,arr.length-1)],m=bb.t===a.t?0:(echoTime.current-a.t)/(bb.t-a.t);const ep={t:echoTime.current,x:THREE.MathUtils.lerp(a.x,bb.x,m),y:THREE.MathUtils.lerp(a.y,bb.y,m),z:THREE.MathUtils.lerp(a.z,bb.z,m),yaw:THREE.MathUtils.lerp(a.yaw,bb.yaw,m),pitch:0};setEchoPose(ep);if(!puzzleTriggered.current&&Math.hypot(ep.x+2.35,ep.z+2.15)<.72){puzzleTriggered.current=true;onPuzzleSolved() }}else setEchoPose(null)
- if(camera.position.z>4.25&&!voiceTriggered.current){voiceTriggered.current=true;onVoiceZone()}\n if(camera.position.distanceTo(new THREE.Vector3(0,0,6.55))<1.7&&k[b.interact]){keys.current[b.interact]=false;onInteract()}
+ if(camera.position.z>4.25&&!voiceTriggered.current){voiceTriggered.current=true;onVoiceZone()}
+ if(camera.position.distanceTo(new THREE.Vector3(0,0,6.55))<1.7&&k[b.interact]){keys.current[b.interact]=false;onInteract()}
  })
  return null
 }
