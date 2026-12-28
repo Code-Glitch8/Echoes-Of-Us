@@ -5,7 +5,7 @@ import path from 'node:path'
 const outputDir = fileURLToPath(new URL('../public/models/', import.meta.url))
 await mkdir(outputDir,{ recursive:true })
 
-// CC0 models from Mint. Their GLBs include their PBR textures.
+// Free CC0 models. Original PBR materials and textures are embedded in each GLB.
 const assets = [
   {
     file:'adjustable-hospital-bed.glb',
@@ -31,6 +31,26 @@ const assets = [
     file:'hospital-waiting-room-chairs.glb',
     url:'https://cdn.mint.gg/owned-artifacts/c4a6fdccd3b5c7e33b7ce58be320256dd0f4992a1a43f93e045219ac4b0f2179',
     minBytes:500_000,
+  },
+  {
+    file:'hospital-wheelchair.glb',
+    url:'https://tevy.dev/models/wheelchair/v1/lod0.glb',
+    minBytes:2_000_000,
+  },
+  {
+    file:'medical-crash-cart.glb',
+    url:'https://mint.gg/free-3d-models/download/medical-crash-cart.glb',
+    minBytes:1_000_000,
+  },
+  {
+    file:'medical-oxygen-cylinder.glb',
+    url:'https://mint.gg/free-3d-models/download/medical-oxygen-cylinder.glb',
+    minBytes:900_000,
+  },
+  {
+    file:'abandoned-iv-stand.glb',
+    url:'https://tevy.dev/models/abandoned-iv-stand/v1/lod0.glb',
+    minBytes:60_000,
   },
   {
     file:'doctor.glb',
