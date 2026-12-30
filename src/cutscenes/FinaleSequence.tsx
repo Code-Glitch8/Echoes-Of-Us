@@ -260,17 +260,18 @@ export function FinaleDirector({
       )
       camera.lookAt(lookTarget)
     } else {
-      // Smooth zoom-out from the NW side of the bed framing BOTH brothers' faces AND their
-      // clasped hands completely unobstructed in sunlit Ward 04 under the centered title!
+      // Smooth zoom-out south of the IV stand (-1.3, 3.6) and west of the privacy screen (3.7, 2.4),
+      // clearing the headboard (+0.18 m) and framing BOTH brothers' faces AND their clasped hands
+      // completely unobstructed in sunlit Ward 04 under the centered title!
       const u = smooth((t - T_WAKE_LOOK_END) / (T_ZOOM_END - T_WAKE_LOOK_END))
       camera.position.set(
-        THREE.MathUtils.lerp(-0.62, -2.05, u),
-        THREE.MathUtils.lerp(1.18, 1.62, u),
-        THREE.MathUtils.lerp(5.38, 3.05, u),
+        THREE.MathUtils.lerp(-0.62, -1.78, u),
+        THREE.MathUtils.lerp(1.18, 1.80, u),
+        THREE.MathUtils.lerp(5.38, 4.40, u),
       )
       camera.lookAt(
-        THREE.MathUtils.lerp(HELD_HANDS_W.x, -0.22, u),
-        THREE.MathUtils.lerp(HELD_HANDS_W.y + 0.12, 0.88, u),
+        THREE.MathUtils.lerp(HELD_HANDS_W.x, -0.28, u),
+        THREE.MathUtils.lerp(HELD_HANDS_W.y + 0.12, 0.90, u),
         THREE.MathUtils.lerp(HELD_HANDS_W.z, 4.92, u),
       )
     }
@@ -332,7 +333,7 @@ export function FinaleDirector({
       {!showAwakeActors && (
         <EchoCharacter
           pose={echoPoseRef.current}
-          chapter={6}
+          chapter={8}
           opacityOverride={echoOpacityRef.current}
           clipOverride={echoClipRef.current}
         />

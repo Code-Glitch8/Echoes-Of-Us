@@ -1,17 +1,21 @@
 import { useEffect, useRef } from 'react'
+import type { MutableRefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { EchoRecorder } from '../echo/EchoRecorder'
 import { isRunFinished, sampleRunAt } from '../echo/EchoPlayback'
 import { resolveFloorHeight, resolveHorizontalMove, overlapsAABB, clamp, PLAYER_RADIUS } from '../systems/CollisionManager'
+import { resolvePartitionSafetyPush } from '../data/chapters'
 import type { AudioManager } from '../systems/AudioManager'
 import type { GlitchController } from '../systems/GlitchController'
 import type {
   ChapterId,
   Collider,
   DraggableDef,
+  EchoEvent,
   EchoStatus,
   GameSettings,
+  InteractableDef,
   KeypadDef,
   MechanismDef,
   Platform,
@@ -108,6 +112,18 @@ export function PlayerController({
   rotators = [],
   rotatorStates = {},
   onRotateDial,
+  interactables = [],
+  onInteractObject,
+  extraColliders = [],
+  dynamicSurfaceFn,
+  echoRecorderRef,
+  onRecordFootstep,
+  onRecordEvent,
+  onPushTrolley,
+  onTrolleyActive,
+  trolleyPushing,
+  safetyPushColliders,
+  partitionPushToken = 0,
   restartToken,
   resetToken,
   audio,
@@ -154,6 +170,18 @@ export function PlayerController({
   rotators?: RotatorDef[]
   rotatorStates?: Record<string, number>
   onRotateDial?: (rot: RotatorDef) => void
+  interactables?: InteractableDef[]
+  onInteractObject?: (def: InteractableDef, duration: number) => void
+  extraColliders?: Collider[]
+  dynamicSurfaceFn?: (x: number, z: number) => SurfaceType
+  echoRecorderRef?: MutableRefObject<EchoRecorder>
+  onRecordFootstep?: (x: number, y: number, z: number, surface: SurfaceType, t: number) => void
+  onRecordEvent?: (ev: EchoEvent) => void
+  onPushTrolley?: (dx: number, dz: number, playerYaw: number) => void
+  onTrolleyActive?: (pushing: boolean) => void
+  trolleyPushing?: boolean
+  safetyPushColliders?: { prev: Collider[]; next: Collider[] }
+  partitionPushToken?: number
   restartToken: number
   resetToken: number
   audio: AudioManager
@@ -201,17 +229,48 @@ export function PlayerController({
   const playerSwitchSet = useRef<Set<string>>(new Set())
   const pendingInteract = useRef(false)
   const pendingJump = useRef(false)
+  const footstepTimer = useRef(0)
+  const pushingTrolleyRef = useRef(false)
+  const holdRef = useRef<{
+    def: InteractableDef
+    startedAt: number
+    relStart: number
+    notified: boolean
+  } | null>(null)
   const cratePosRef = useRef<Record<string, { x: number; z: number }>>({})
   const crateSyncTimer = useRef(0)
   const settingsRef = useRef(settings)
   settingsRef.current = settings
   const activeRef = useRef(active)
   activeRef.current = active
+  const getRecorder = () => echoRecorderRef?.current ?? recorder.current
+
+  useEffect(() => {
+    if (typeof trolleyPushing === 'boolean') {
+      pushingTrolleyRef.current = trolleyPushing
+    }
+  }, [trolleyPushing])
+
+  // Gently push player clear whenever Level 7 rotating partitions change orientation
+  useEffect(() => {
+    if (!safetyPushColliders || !safetyPushColliders.next.length) return
+    const res = resolvePartitionSafetyPush(
+      { x: camera.position.x, z: camera.position.z },
+      safetyPushColliders.prev,
+      safetyPushColliders.next,
+      PLAYER_RADIUS,
+    )
+    if (res.pushed) {
+      camera.position.x = res.x
+      camera.position.z = res.z
+    }
+  }, [camera, partitionPushToken, safetyPushColliders])
 
   // Flush latched action presses whenever play resumes (e.g. closing clue/keypad/pause)
   useEffect(() => {
     pendingInteract.current = false
     pendingJump.current = false
+    holdRef.current = null
     keys.current[settingsRef.current.bindings.interact] = false
     keys.current[settingsRef.current.bindings.jump] = false
   }, [active])
@@ -243,7 +302,7 @@ export function PlayerController({
     vy.current = 0
     grounded.current = true
     velocity.current.set(0, 0, 0)
-    recorder.current.reset(elapsed.current)
+    getRecorder().reset(elapsed.current)
     echoTime.current = 0
     echoFinishedSent.current = false
     voiceFired.current.clear()
@@ -252,6 +311,12 @@ export function PlayerController({
     prevActiveMechKey.current = ''
     pendingInteract.current = false
     pendingJump.current = false
+    holdRef.current = null
+    footstepTimer.current = 0
+    if (pushingTrolleyRef.current) {
+      pushingTrolleyRef.current = false
+      onTrolleyActive?.(false)
+    }
     crateSyncTimer.current = 0
     const resetCrates: Record<string, { x: number; z: number }> = {}
     for (const d of draggables) {
@@ -267,19 +332,31 @@ export function PlayerController({
     echoRef.current = echoRun
     echoTime.current = 0
     echoFinishedSent.current = false
-    recorder.current.reset(elapsed.current)
+    getRecorder().reset(elapsed.current)
+    footstepTimer.current = 0
   }, [echoRun, restartToken])
 
   useEffect(() => {
     let dragging = false
     const down = (e: KeyboardEvent) => {
       if (!activeRef.current) return
-      if (Object.values(settingsRef.current.bindings).includes(e.code) || e.code.startsWith('Arrow')) {
+      const b = settingsRef.current.bindings
+      const pcOwned =
+        e.code === b.forward ||
+        e.code === b.back ||
+        e.code === b.left ||
+        e.code === b.right ||
+        e.code === b.jump ||
+        e.code === b.crouch ||
+        e.code === b.sprint ||
+        e.code === b.interact ||
+        e.code.startsWith('Arrow')
+      if (pcOwned) {
         e.preventDefault()
       }
       keys.current[e.code] = true
-      if (!e.repeat && e.code === settingsRef.current.bindings.interact) pendingInteract.current = true
-      if (!e.repeat && e.code === settingsRef.current.bindings.jump) pendingJump.current = true
+      if (!e.repeat && e.code === b.interact) pendingInteract.current = true
+      if (!e.repeat && e.code === b.jump) pendingJump.current = true
     }
     const up = (e: KeyboardEvent) => { keys.current[e.code] = false }
     const mouseDown = () => { dragging = true }
@@ -292,7 +369,13 @@ export function PlayerController({
         pitch.current = clamp(pitch.current - e.movementY * (locked ? 0.002 : 0.0038) * sens, -1.25, 1.25)
       }
     }
-    const blur = () => { keys.current = {}; pendingInteract.current = false; pendingJump.current = false; dragging = false }
+    const blur = () => {
+      keys.current = {}
+      pendingInteract.current = false
+      pendingJump.current = false
+      holdRef.current = null
+      dragging = false
+    }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('mousedown', mouseDown)
@@ -360,14 +443,27 @@ export function PlayerController({
       movingState.current = isMoving
       onMoving(isMoving)
     }
+    const activeRec = getRecorder()
+    const curSurface = dynamicSurfaceFn ? dynamicSurfaceFn(camera.position.x, camera.position.z) : surface
     if (isMoving && grounded.current) {
-      audio.playFootstep(surface, sprinting, crouching)
+      const volScale = crouching ? 0.62 : sprinting ? 1.32 : 1.0
+      const stepGap = crouching ? 0.52 : sprinting ? 0.28 : 0.39
+      audio.playFootstep(curSurface, volScale, 0)
+      footstepTimer.current += dt
+      if (footstepTimer.current >= stepGap) {
+        footstepTimer.current = 0
+        const relT = activeRec.getRelativeTime(elapsed.current)
+        activeRec.recordFootstep(camera.position.x, feetY.current, camera.position.z, curSurface, relT)
+        onRecordFootstep?.(camera.position.x, feetY.current, camera.position.z, curSurface, relT)
+      }
+    } else {
+      footstepTimer.current = 0.22
     }
 
     const targetEye = crouching ? CROUCH_EYE : STAND_EYE
     eyeHeight.current = THREE.MathUtils.lerp(eyeHeight.current, targetEye, 1 - Math.exp(-12 * dt))
 
-    // Build active colliders including solid uncarried crates
+    // Build active colliders including solid uncarried crates and dynamic world colliders
     const crateColliders: Collider[] = []
     for (const d of draggables) {
       if (d.id === carriedCrateId) continue
@@ -382,11 +478,14 @@ export function PlayerController({
       })
     }
 
-    const staticObstacles = doorOpen || !sealedDoorCollider ? colliders : [...colliders, sealedDoorCollider]
+    const baseObstacles = extraColliders.length ? [...colliders, ...extraColliders] : colliders
+    const staticObstacles = doorOpen || !sealedDoorCollider ? baseObstacles : [...baseObstacles, sealedDoorCollider]
     const activeColliders = crateColliders.length ? [...staticObstacles, ...crateColliders] : staticObstacles
+    const prevPlayerX = camera.position.x
+    const prevPlayerZ = camera.position.z
     const nextXZ = resolveHorizontalMove(
-      camera.position.x,
-      camera.position.z,
+      prevPlayerX,
+      prevPlayerZ,
       velocity.current.x * dt,
       velocity.current.z * dt,
       feetY.current,
@@ -397,6 +496,15 @@ export function PlayerController({
     )
     camera.position.x = nextXZ.x
     camera.position.z = nextXZ.z
+
+    if (pushingTrolleyRef.current) {
+      const moveDx = nextXZ.x - prevPlayerX
+      const moveDz = nextXZ.z - prevPlayerZ
+      if (Math.hypot(moveDx, moveDz) > 0.0005) {
+        onPushTrolley?.(moveDx, moveDz, yaw.current)
+        audio.playTrolleyRoll()
+      }
+    }
 
     if ((k[b.jump] || pendingJump.current) && grounded.current && !crouching) {
       vy.current = 6.35
@@ -485,7 +593,7 @@ export function PlayerController({
             Math.abs(feetY.current - (rot.feetY ?? 0)) < 1.2,
         )
       : undefined
-    const nearSwitch = !carriedDef
+    const nearSwitch = !carriedDef && !pushingTrolleyRef.current
       ? mechanisms.find(
           (m) =>
             m.kind === 'switch' &&
@@ -494,34 +602,93 @@ export function PlayerController({
             Math.abs(feetY.current - (m.feetY ?? 0)) < 1.2,
         )
       : undefined
-    const nearCrate = !carriedDef && Math.abs(feetY.current) < 0.75
+    const nearInteractable = !carriedDef && !pushingTrolleyRef.current
+      ? interactables.find(
+          (it) =>
+            Math.hypot(camera.position.x - it.x, camera.position.z - it.z) <= it.radius &&
+            Math.abs(feetY.current - (it.feetY ?? 0)) < 1.35,
+        )
+      : undefined
+    const nearCrate = !carriedDef && !pushingTrolleyRef.current && Math.abs(feetY.current) < 0.75
       ? draggables.find((d) => {
           const cp = cratePosRef.current[d.id] ?? cratePositions[d.id] ?? { x: d.x, z: d.z }
           return Math.hypot(camera.position.x - cp.x, camera.position.z - cp.z) <= CRATE_GRAB_RADIUS
         })
       : undefined
-    const nearClue = !carriedDef
+    const nearClue = !carriedDef && !pushingTrolleyRef.current
       ? clues.find((c) => Math.hypot(camera.position.x - c.x, camera.position.z - c.z) < c.radius)
       : undefined
 
-    if (carriedDef) nearbyPrompt = `[E] Drop ${carriedDef.label}`
-    else if (nearKeypad) nearbyPrompt = `[E] Enter Code — ${nearKeypad.label}`
-    else if (nearRotator) {
+    // Process active hold-release interactable before new tap prompts
+    const curHold = holdRef.current
+    if (curHold) {
+      const dist = Math.hypot(camera.position.x - curHold.def.x, camera.position.z - curHold.def.z)
+      const heldFor = elapsed.current - curHold.startedAt
+      const reqHold = curHold.def.holdDuration ?? 0
+      const stillHolding = !!k[b.interact] && dist <= curHold.def.radius + 0.45
+
+      if (stillHolding) {
+        if (!curHold.notified && reqHold > 0 && heldFor >= reqHold) {
+          curHold.notified = true
+          const duration = heldFor
+          if (curHold.def.recordable) {
+            const ev: EchoEvent = { targetId: curHold.def.id, t: curHold.relStart, action: 'hold', duration }
+            activeRec.recordEvent(ev)
+            onRecordEvent?.(ev)
+          }
+          onInteractObject?.(curHold.def, duration)
+        }
+        const pct = reqHold > 0 ? Math.min(100, Math.round((heldFor / reqHold) * 100)) : 100
+        nearbyPrompt = curHold.notified
+          ? `[Holding] ${curHold.def.label} — Complete`
+          : `[Hold E] ${curHold.def.label} (${pct}%)`
+      } else {
+        if (!curHold.notified && heldFor >= 0.08) {
+          if (curHold.def.recordable) {
+            const ev: EchoEvent = { targetId: curHold.def.id, t: curHold.relStart, action: 'hold', duration: heldFor }
+            activeRec.recordEvent(ev)
+            onRecordEvent?.(ev)
+          }
+          onInteractObject?.(curHold.def, heldFor)
+        }
+        holdRef.current = null
+      }
+    } else if (pushingTrolleyRef.current) {
+      nearbyPrompt = '[E] Release Trolley'
+    } else if (carriedDef) {
+      nearbyPrompt = `[E] Drop ${carriedDef.label}`
+    } else if (nearKeypad) {
+      nearbyPrompt = `[E] Enter Code — ${nearKeypad.label}`
+    } else if (nearRotator) {
       const curStep = (((rotatorStates[nearRotator.id] ?? nearRotator.initialStep) % 4) + 4) % 4
       nearbyPrompt = `[E] Rotate ${nearRotator.label} (${curStep}/4)`
-    } else if (nearSwitch) nearbyPrompt = `[E] ${nearSwitch.label}`
-    else if (nearCrate) nearbyPrompt = `[E] Pick up ${nearCrate.label}`
-    else if (nearClue) nearbyPrompt = `[E] Inspect: ${nearClue.title}`
+    } else if (nearSwitch) {
+      nearbyPrompt = `[E] ${nearSwitch.label}`
+    } else if (nearInteractable) {
+      if (nearInteractable.holdDuration && nearInteractable.holdDuration > 0) {
+        nearbyPrompt = `[Hold E] ${nearInteractable.label}`
+      } else if (nearInteractable.kind === 'trolley') {
+        nearbyPrompt = `[E] Push ${nearInteractable.label}`
+      } else {
+        nearbyPrompt = `[E] ${nearInteractable.label}`
+      }
+    } else if (nearCrate) {
+      nearbyPrompt = `[E] Pick up ${nearCrate.label}`
+    } else if (nearClue) {
+      nearbyPrompt = `[E] Inspect: ${nearClue.title}`
+    }
 
-    if (k[b.interact] || pendingInteract.current) {
-      keys.current[b.interact] = false
+    if (pendingInteract.current) {
       pendingInteract.current = false
       pressedInteract = true
       interactTimer.current = 0.85
       onInteracting(true)
-      if (carriedDef) {
+      if (pushingTrolleyRef.current) {
+        pushingTrolleyRef.current = false
+        onTrolleyActive?.(false)
+        keys.current[b.interact] = false
+      } else if (carriedDef) {
         const finalPos = cratePosRef.current[carriedDef.id] ?? cratePositions[carriedDef.id] ?? { x: carriedDef.x, z: carriedDef.z }
-        // Keep a tiny clearance so player cannot immediately clip inside a wall-pinned crate
         const distPlayer = Math.hypot(finalPos.x - camera.position.x, finalPos.z - camera.position.z)
         let dropX = finalPos.x
         let dropZ = finalPos.z
@@ -538,20 +705,55 @@ export function PlayerController({
         onCrateMove?.(carriedDef.id, dropX, dropZ)
         audio.playCrateGrab(false)
         onToggleCarry?.(null)
+        keys.current[b.interact] = false
       } else if (nearKeypad) {
         audio.playKeypadBeep(880)
         onOpenKeypad?.(nearKeypad)
+        keys.current[b.interact] = false
       } else if (nearRotator) {
         audio.playValveTurn()
         onRotateDial?.(nearRotator)
+        keys.current[b.interact] = false
       } else if (nearSwitch) {
         onSwitchToggle(nearSwitch.id)
+        keys.current[b.interact] = false
+      } else if (nearInteractable) {
+        if (nearInteractable.holdDuration && nearInteractable.holdDuration > 0) {
+          holdRef.current = {
+            def: nearInteractable,
+            startedAt: elapsed.current,
+            relStart: activeRec.getRelativeTime(elapsed.current),
+            notified: false,
+          }
+        } else if (nearInteractable.kind === 'trolley') {
+          pushingTrolleyRef.current = true
+          onTrolleyActive?.(true)
+          onInteractObject?.(nearInteractable, 0)
+          keys.current[b.interact] = false
+        } else {
+          if (nearInteractable.recordable) {
+            const ev: EchoEvent = {
+              targetId: nearInteractable.id,
+              t: activeRec.getRelativeTime(elapsed.current),
+              action: 'interact',
+              duration: 0,
+            }
+            activeRec.recordEvent(ev)
+            onRecordEvent?.(ev)
+          }
+          onInteractObject?.(nearInteractable, 0)
+          keys.current[b.interact] = false
+        }
       } else if (nearCrate) {
         audio.playCrateGrab(true)
         onToggleCarry?.(nearCrate.id)
+        keys.current[b.interact] = false
       } else if (nearClue) {
         audio.playMechanical('clue')
         onClueInteract(nearClue)
+        keys.current[b.interact] = false
+      } else {
+        keys.current[b.interact] = false
       }
     }
 
@@ -562,7 +764,7 @@ export function PlayerController({
     }
 
     // Record player movement sample (20 Hz)
-    const run = recorder.current.tick(dt, elapsed.current, (t) => ({
+    const run = activeRec.tick(dt, elapsed.current, (t) => ({
       t,
       x: camera.position.x,
       y: camera.position.y,
@@ -572,7 +774,7 @@ export function PlayerController({
       pitch: pitch.current,
       crouching,
       jumping: !grounded.current,
-      interacting: pressedInteract || interactTimer.current > 0,
+      interacting: pressedInteract || interactTimer.current > 0 || holdRef.current !== null,
     }))
     if (run) onRunSample(run)
 

@@ -3,10 +3,22 @@ import { ACTION_LABELS, DEFAULT_SETTINGS } from '../data/types'
 import type { Action, ChapterId, GameSettings, GraphicsQuality, SaveData } from '../data/types'
 
 const ACTIONS = Object.keys(ACTION_LABELS) as Action[]
+const ALL_CHAPTERS: readonly ChapterId[] = [1, 2, 3, 4, 5, 6, 7, 8]
 
 const keyName = (c: string) =>
-  ({ Space: 'SPACE', ShiftLeft: 'SHIFT', ShiftRight: 'SHIFT', ControlLeft: 'CTRL', Escape: 'ESC', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' } as Record<string, string>)[c] ??
-  c.replace('Key', '').replace('Digit', '')
+  (
+    {
+      Space: 'SPACE',
+      ShiftLeft: 'SHIFT',
+      ShiftRight: 'SHIFT',
+      ControlLeft: 'CTRL',
+      Escape: 'ESC',
+      ArrowUp: '↑',
+      ArrowDown: '↓',
+      ArrowLeft: '←',
+      ArrowRight: '→',
+    } as Record<string, string>
+  )[c] ?? c.replace('Key', '').replace('Digit', '')
 
 export function MainMenu({
   save,
@@ -27,7 +39,7 @@ export function MainMenu({
   const canContinue = targetChapter > 1 || save.completedChapters.length > 0
   return (
     <section className="title-screen menu-screen">
-      <div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY</div>
+      <div className="title-kicker">A FIRST-PERSON PUZZLE MYSTERY · 8 CHAPTERS</div>
       <h1>ECHOES <span>OF</span> US</h1>
       <div className="tagline">TOGETHER AGAIN</div>
       <p className="intro-copy">Some moments refuse to disappear.</p>
@@ -57,37 +69,45 @@ export function ChaptersMenu({
   onUnlockAll: () => void
   onBack: () => void
 }) {
-  const allUnlocked = save.unlockedChapters.length >= 6
+  const allUnlocked = ALL_CHAPTERS.every(
+    (ch) => ch === 1 || save.unlockedChapters.includes(ch) || save.completedChapters.includes(ch),
+  )
   return (
     <section className="overlay-screen">
       <div className="modal-panel chapters-panel">
-        <div className="panel-kicker">CAMPAIGN</div>
+        <div className="panel-kicker">CAMPAIGN · {save.completedChapters.length}/8 CLEARED</div>
         <h2>CHAPTERS</h2>
         <p className="panel-subtitle">Unlocked chapters are saved locally in your browser.</p>
-        <div className="chapter-grid">
-          {([1, 2, 3, 4, 5, 6] as ChapterId[]).map((ch) => {
+        <div className="chapter-grid chapter-grid-8">
+          {ALL_CHAPTERS.map((ch) => {
             const meta = CHAPTER_TITLES[ch]
-            const unlocked = save.unlockedChapters.includes(ch) || save.completedChapters.includes(ch) || ch === 1
+            const unlocked =
+              ch === 1 || save.unlockedChapters.includes(ch) || save.completedChapters.includes(ch)
             const done = save.completedChapters.includes(ch)
             return (
               <button
                 key={ch}
-                className={unlocked ? 'chapter-card' : 'chapter-card locked'}
+                type="button"
+                className={unlocked ? (done ? 'chapter-card cleared' : 'chapter-card') : 'chapter-card locked'}
                 disabled={!unlocked}
                 onClick={() => onSelectChapter(ch)}
               >
-                <span className="chapter-code">{meta.code}{done ? ' · CLEARED' : ''}</span>
-                <strong>{meta.name}</strong>
-                <small>{unlocked ? meta.area : 'LOCKED'}</small>
+                <span className="chapter-code">
+                  {meta?.code ?? `CHAPTER 0${ch}`}{done ? ' · CLEARED' : ''}
+                </span>
+                <strong>{meta?.name ?? `CHAPTER 0${ch}`}</strong>
+                <small>{unlocked ? (meta?.area ?? '') : 'LOCKED'}</small>
               </button>
             )
           })}
         </div>
         <div className="panel-actions">
           {!allUnlocked && (
-            <button className="subtle-button" onClick={onUnlockAll}>UNLOCK ALL CHAPTERS</button>
+            <button type="button" className="subtle-button" onClick={onUnlockAll}>
+              UNLOCK ALL CHAPTERS
+            </button>
           )}
-          <button className="primary-button" onClick={onBack}>BACK</button>
+          <button type="button" className="primary-button" onClick={onBack}>BACK</button>
         </div>
       </div>
     </section>
@@ -96,18 +116,22 @@ export function ChaptersMenu({
 
 export function PauseMenu({
   chapter,
+  hasCheckpoint = false,
   onResume,
   onJournal,
   onSettings,
   onReplay,
+  onRestartCheckpoint,
   onRestartChapter,
   onMainMenu,
 }: {
   chapter: ChapterId
+  hasCheckpoint?: boolean
   onResume: () => void
   onJournal: () => void
   onSettings: () => void
   onReplay: () => void
+  onRestartCheckpoint?: () => void
   onRestartChapter: () => void
   onMainMenu: () => void
 }) {
@@ -115,16 +139,25 @@ export function PauseMenu({
   return (
     <section className="overlay-screen">
       <div className="modal-panel">
-        <div className="panel-kicker">{meta.code} · {meta.name}</div>
+        <div className="panel-kicker">
+          {meta?.code ?? `CHAPTER 0${chapter}`} · {meta?.name ?? ''}
+        </div>
         <h2>PAUSED</h2>
-        <p className="panel-subtitle">Your current recording is preserved.</p>
+        <p className="panel-subtitle">Your current Echo recordings are preserved.</p>
         <div className="stack-actions">
-          <button className="primary-button" onClick={onResume}>RESUME</button>
-          <button className="secondary-button" onClick={onJournal}>MEMORY JOURNAL (J)</button>
-          <button className="secondary-button" onClick={onSettings}>SETTINGS</button>
-          <button className="secondary-button" onClick={() => { onReplay(); onResume() }}>REPLAY LAST RUN</button>
-          <button className="text-button" onClick={onRestartChapter}>RESTART CHAPTER</button>
-          <button className="text-button" onClick={onMainMenu}>MAIN MENU</button>
+          <button type="button" className="primary-button" onClick={onResume}>RESUME</button>
+          <button type="button" className="secondary-button" onClick={onJournal}>MEMORY JOURNAL (J)</button>
+          <button type="button" className="secondary-button" onClick={onSettings}>SETTINGS</button>
+          <button type="button" className="secondary-button" onClick={() => { onReplay(); onResume() }}>
+            REPLAY ARMED ECHOES
+          </button>
+          {hasCheckpoint && onRestartCheckpoint && (
+            <button type="button" className="secondary-button" onClick={onRestartCheckpoint}>
+              RESTART FROM CHECKPOINT
+            </button>
+          )}
+          <button type="button" className="text-button" onClick={onRestartChapter}>RESTART CHAPTER</button>
+          <button type="button" className="text-button" onClick={onMainMenu}>MAIN MENU</button>
         </div>
       </div>
     </section>
@@ -212,6 +245,7 @@ export function SettingsMenu({
           <div className="setting-row-inline">
             <span>Reduced glitch effects</span>
             <button
+              type="button"
               className={settings.reducedEffects ? 'binding-key listening' : 'binding-key'}
               onClick={() => onUpdateSettings({ reducedEffects: !settings.reducedEffects })}
             >
@@ -221,6 +255,7 @@ export function SettingsMenu({
           <div className="setting-row-inline">
             <span>Auto-play cutscenes</span>
             <button
+              type="button"
               className={settings.autoPlayCutscenes ? 'binding-key listening' : 'binding-key'}
               onClick={() => onUpdateSettings({ autoPlayCutscenes: !settings.autoPlayCutscenes })}
             >
@@ -240,23 +275,25 @@ export function SettingsMenu({
           </div>
         </div>
 
-        <div className="binding-list">
+        <div className="binding-section-label">KEY BINDINGS</div>
+        <div className="binding-list binding-grid">
           {ACTIONS.map((a) => (
             <div className="binding-row" key={a}>
               <span>{ACTION_LABELS[a]}</span>
               <button
+                type="button"
                 className={waitingFor === a ? 'binding-key listening' : 'binding-key'}
                 onClick={() => onWaitFor(a)}
               >
-                {waitingFor === a ? 'PRESS A KEY' : keyName(settings.bindings[a])}
+                {waitingFor === a ? 'PRESS KEY' : keyName(settings.bindings[a] ?? '')}
               </button>
             </div>
           ))}
         </div>
 
         <div className="panel-actions">
-          <button className="subtle-button" onClick={onReset}>RESET DEFAULTS</button>
-          <button className="primary-button" onClick={onBack}>BACK</button>
+          <button type="button" className="subtle-button" onClick={onReset}>RESET DEFAULTS</button>
+          <button type="button" className="primary-button" onClick={onBack}>BACK</button>
         </div>
       </div>
     </section>
@@ -279,7 +316,7 @@ export function EndingScreen({
   return (
     <section className="overlay-screen ending-screen">
       <div className="ending-inner">
-        <div className="title-kicker">EPILOGUE</div>
+        <div className="title-kicker">EPILOGUE · CHAPTER 08</div>
         <h1>ECHOES <span>OF</span> US</h1>
         <div className="tagline">TOGETHER AGAIN</div>
         <div className="ending-lines">
@@ -289,9 +326,9 @@ export function EndingScreen({
         </div>
         <div className="ending-meta">Memory fragments recovered: {clueCount} / {totalClues}</div>
         <div className="menu-actions">
-          <button className="primary-button" onClick={onPlayAgain}>PLAY AGAIN</button>
-          <button className="secondary-button" onClick={onWatchEnding}>REPLAY ENDING</button>
-          <button className="secondary-button" onClick={onMainMenu}>MAIN MENU</button>
+          <button type="button" className="primary-button" onClick={onPlayAgain}>PLAY AGAIN</button>
+          <button type="button" className="secondary-button" onClick={onWatchEnding}>REPLAY ENDING</button>
+          <button type="button" className="secondary-button" onClick={onMainMenu}>MAIN MENU</button>
         </div>
       </div>
     </section>

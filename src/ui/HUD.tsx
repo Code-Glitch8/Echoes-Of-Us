@@ -1,11 +1,31 @@
 import { CHAPTER_CONFIGS } from '../data/chapters'
 import { CHAPTER_TITLES } from '../data/narrative'
 import { ACTION_LABELS } from '../data/types'
-import type { Action, Bindings, ChapterId, ClueDef, EchoStatus } from '../data/types'
+import type {
+  Action,
+  Bindings,
+  ChapterId,
+  ClueDef,
+  EchoStatus,
+  EchoTrackId,
+  EchoTrackSnapshot,
+} from '../data/types'
+import { EchoTrackHUD } from './EchoTrackHUD'
 
 const keyName = (c: string) =>
-  ({ Space: 'SPACE', ShiftLeft: 'SHIFT', ShiftRight: 'SHIFT', ControlLeft: 'CTRL', Escape: 'ESC', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' } as Record<string, string>)[c] ??
-  c.replace('Key', '').replace('Digit', '')
+  (
+    {
+      Space: 'SPACE',
+      ShiftLeft: 'SHIFT',
+      ShiftRight: 'SHIFT',
+      ControlLeft: 'CTRL',
+      Escape: 'ESC',
+      ArrowUp: '↑',
+      ArrowDown: '↓',
+      ArrowLeft: '←',
+      ArrowRight: '→',
+    } as Record<string, string>
+  )[c] ?? c.replace('Key', '').replace('Digit', '')
 
 export type HUDProps = {
   chapter: ChapterId
@@ -20,8 +40,18 @@ export type HUDProps = {
   onReplay: () => void
   onPause: () => void
   sequenceProgress?: string | null
+  stageProgress?: string | null
   timerSeconds?: number | null
   carryingLabel?: string | null
+  checkpointNotice?: string | null
+  echoTracks?: EchoTrackSnapshot[]
+  requiredTracks?: number
+  onSelectTrack?: (id: EchoTrackId) => void
+  onToggleArmTrack?: (id: EchoTrackId) => void
+  onClearTrack?: (id: EchoTrackId) => void
+  hintAvailable?: boolean
+  hintOpen?: boolean
+  onOpenHint?: () => void
 }
 
 export function HUD({
@@ -37,8 +67,18 @@ export function HUD({
   onReplay,
   onPause,
   sequenceProgress,
+  stageProgress,
   timerSeconds,
   carryingLabel,
+  checkpointNotice,
+  echoTracks,
+  requiredTracks,
+  onSelectTrack,
+  onToggleArmTrack,
+  onClearTrack,
+  hintAvailable = false,
+  hintOpen = false,
+  onOpenHint,
 }: HUDProps) {
   const meta = CHAPTER_TITLES[chapter]
   const cfg = CHAPTER_CONFIGS[chapter]
@@ -56,11 +96,25 @@ export function HUD({
     finished: 'ECHO FINISHED',
   }
 
+  const saveKey = keyName(bindings.saveEcho ?? 'KeyT')
+  const replayKey = keyName(bindings.replay ?? 'KeyR')
+  const syncKey = keyName(bindings.syncEchoes ?? 'KeyG')
+  const hintKey = keyName(bindings.hint ?? 'KeyH')
+
   return (
     <>
       {nearbyPrompt && !activeClue ? (
         <div className="crosshair-hand" aria-label="Interact">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11" />
             <path d="M12 10.5V4.5a1.5 1.5 0 0 1 3 0V11" />
             <path d="M15 10.5V6.5a1.5 1.5 0 0 1 3 0V13a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.8-2.4l-2.3-3.1a1.5 1.5 0 0 1 2.2-2l1.1 1.1V8.5a1.5 1.5 0 0 1 3 0" />
@@ -70,14 +124,7 @@ export function HUD({
         <div className="crosshair"><i /></div>
       )}
 
-      {timerSeconds != null && timerSeconds > 0 && (
-        <div className="puzzle-timer">
-          <span className="status-light ready" />
-          INTERLOCK {timerSeconds.toFixed(1)}s
-        </div>
-      )}
-
-      {/* Chapter-aware Ward/Area Minimap */}
+      {/* Chapter-aware Minimap */}
       <div className="mini-map">
         <div className="map-label">{meta.name}</div>
         <div className="map-room">
@@ -104,8 +151,16 @@ export function HUD({
                 top: `${((m.z - minZ) / dSpan) * 100}%`,
                 width: m.kind === 'switch' ? '7%' : '11%',
                 height: m.kind === 'switch' ? '7%' : '9%',
-                background: m.kind === 'anchor' ? 'rgba(245,204,132,0.42)' : m.kind === 'switch' ? 'rgba(232,158,76,0.52)' : 'rgba(104,218,212,0.38)',
-                borderColor: m.kind === 'anchor' ? 'rgba(255,220,152,0.85)' : 'rgba(116,238,230,0.85)',
+                background:
+                  m.kind === 'anchor'
+                    ? 'rgba(245,204,132,0.42)'
+                    : m.kind === 'switch'
+                      ? 'rgba(232,158,76,0.52)'
+                      : 'rgba(104,218,212,0.38)',
+                borderColor:
+                  m.kind === 'anchor'
+                    ? 'rgba(255,220,152,0.85)'
+                    : 'rgba(116,238,230,0.85)',
               }}
             />
           ))}
@@ -132,23 +187,67 @@ export function HUD({
       </div>
 
       <div className="hud-top">
-        <span>{meta.code}</span>
+        <span className="hud-top-left">
+          {meta.code}
+          {stageProgress && <b className="stage-badge">{stageProgress}</b>}
+        </span>
         <span>{meta.area}</span>
       </div>
 
       <div className="echo-status">
-        <span className={echoStatus === 'active' ? 'status-light active' : echoStatus === 'ready' ? 'status-light ready' : 'status-light'} />
+        <span
+          className={
+            echoStatus === 'active'
+              ? 'status-light active'
+              : echoStatus === 'ready'
+                ? 'status-light ready'
+                : 'status-light'
+          }
+        />
         {echoLabel[echoStatus]}
       </div>
 
-      {carryingLabel && (
-        <div className="carry-pill" role="status" aria-live="polite">
-          <span className="carry-pill-dot" />
-          <span>CARRYING</span>
-          <span className="carry-pill-sep">·</span>
-          <strong>{carryingLabel}</strong>
-          <span className="carry-pill-sep">·</span>
-          <span className="carry-pill-key">[{keyName(bindings.interact)}] DROP</span>
+      {/* Stacked top-right timer + 3-track Echo HUD so widgets never collide */}
+      {((timerSeconds != null && timerSeconds > 0) || (echoTracks && echoTracks.length > 0)) && (
+        <div className="hud-right-widgets">
+          {timerSeconds != null && timerSeconds > 0 && (
+            <div className="puzzle-timer">
+              <span className="status-light ready" />
+              INTERLOCK {timerSeconds.toFixed(1)}s
+            </div>
+          )}
+          {echoTracks && echoTracks.length > 0 && (
+            <EchoTrackHUD
+              tracks={echoTracks}
+              requiredTracks={requiredTracks}
+              onSelect={onSelectTrack}
+              onToggleArm={onToggleArmTrack}
+              onClear={onClearTrack}
+              bindings={bindings}
+            />
+          )}
+        </div>
+      )}
+
+      {/* Top-center status pills (carry + checkpoint notice) */}
+      {(carryingLabel || checkpointNotice) && (
+        <div className="hud-center-pills">
+          {carryingLabel && (
+            <div className="carry-pill" role="status" aria-live="polite">
+              <span className="carry-pill-dot" />
+              <span>CARRYING</span>
+              <span className="carry-pill-sep">·</span>
+              <strong>{carryingLabel}</strong>
+              <span className="carry-pill-sep">·</span>
+              <span className="carry-pill-key">[{keyName(bindings.interact)}] DROP</span>
+            </div>
+          )}
+          {checkpointNotice && (
+            <div className="checkpoint-pill" role="status" aria-live="polite">
+              <span className="checkpoint-pill-dot" />
+              <span>{checkpointNotice}</span>
+            </div>
+          )}
         </div>
       )}
 
@@ -178,13 +277,28 @@ export function HUD({
         <div className="controls-strip">
           {keyName(bindings.forward)}{keyName(bindings.left)}{keyName(bindings.back)}{keyName(bindings.right)} MOVE ·{' '}
           {keyName(bindings.crouch)} CROUCH · {keyName(bindings.jump)} JUMP · {keyName(bindings.interact)} {ACTION_LABELS.interact.toUpperCase()} ·{' '}
-          {keyName(bindings.replay)} REPLAY · J JOURNAL · M MUTE · {keyName(bindings.pause)} PAUSE
+          {saveKey} SAVE · {replayKey} PLAY · {syncKey} SYNC · {hintKey} HINT · J JOURNAL · M MUTE · {keyName(bindings.pause)} PAUSE
         </div>
       </div>
 
       <div className="game-actions">
-        <button className="replay-button" onClick={onReplay}>↻ &nbsp; REPLAY LAST RUN</button>
-        <button className="pause-button" onClick={onPause}>Ⅱ</button>
+        {hintAvailable && onOpenHint && (
+          <button
+            type="button"
+            className={`hint-hud-button${hintOpen ? ' active' : ''}`}
+            aria-label={`Toggle hint (${hintKey})`}
+            title={`Hint (${hintKey})`}
+            onClick={onOpenHint}
+          >
+            ?
+          </button>
+        )}
+        <button type="button" className="replay-button" onClick={onReplay}>
+          ↻ &nbsp; REPLAY
+        </button>
+        <button type="button" className="pause-button" onClick={onPause} aria-label="Pause">
+          Ⅱ
+        </button>
       </div>
     </>
   )

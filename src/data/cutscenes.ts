@@ -8,6 +8,8 @@ export type CutsceneId =
   | 'ch4_intro'
   | 'ch5_intro'
   | 'ch6_intro'
+  | 'ch7_intro'
+  | 'ch8_intro'
   | 'ending'
 
 export type CameraKeyframe = {
@@ -118,7 +120,7 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
     id: 'ch2_intro',
     chapter: 2,
     kicker: 'CHAPTER 02',
-    title: 'THE CORRIDOR',
+    title: 'THE SERVICE CORRIDOR',
     duration: 7.2,
     musicCue: 'discovery',
     forceEnvFlipAt: [4.2, 5.8],
@@ -129,11 +131,11 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
       { t: 7.2, pos: [0.0, 1.65, 11.4], target: [0.0, 1.55, 0.0], fov: 72 },
     ],
     lines: [
-      { at: 0.9, duration: 3.0, text: 'The wing stretches wider than before. Something is repeating.', speaker: 'caption' },
+      { at: 0.9, duration: 3.0, text: 'The wing stretches wider than before. Doors latch shut the instant you leave them.', speaker: 'caption' },
       { at: 4.1, duration: 2.8, text: 'Please stay with me.', speaker: 'voice' },
     ],
     glitches: [
-      { at: 4.2, type: 'env', strength: 0.48, duration: 0.85 },
+      { at: 4.2, type: 'env', strength: 0.44, duration: 0.85 },
     ],
     showTitleCardAt: [4.8, 7.0],
   },
@@ -142,6 +144,29 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
     id: 'ch3_intro',
     chapter: 3,
     kicker: 'CHAPTER 03',
+    title: 'THE SERVICE SPINE',
+    duration: 7.2,
+    musicCue: 'discovery',
+    keyframes: [
+      { t: 0.0, pos: [-4.2, 2.6, 5.4], target: [0.0, 1.35, -1.8], fov: 66 },
+      { t: 2.8, pos: [3.2, 2.1, 2.2], target: [0.0, 2.1, -3.2], fov: 62 },
+      { t: 5.2, pos: [-1.4, 1.8, -0.8], target: [0.0, 1.2, -5.2], fov: 64 },
+      { t: 7.2, pos: [0.0, 1.65, 5.8], target: [0.0, 1.45, -2.5], fov: 72 },
+    ],
+    lines: [
+      { at: 0.7, duration: 3.1, text: 'Steel grating rattles underfoot. The service lift waits unmanned.', speaker: 'caption' },
+      { at: 4.1, duration: 2.7, text: 'Balance the weight, then pull together.', speaker: 'voice' },
+    ],
+    glitches: [
+      { at: 3.8, type: 'spatial', strength: 0.34, duration: 0.55 },
+    ],
+    showTitleCardAt: [4.9, 7.0],
+  },
+
+  ch4_intro: {
+    id: 'ch4_intro',
+    chapter: 4,
+    kicker: 'CHAPTER 04',
     title: 'THE ARCHIVE',
     duration: 7.6,
     musicCue: 'discovery',
@@ -153,19 +178,19 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
       { t: 7.6, pos: [0.0, 1.65, 6.4], target: [0.0, 1.55, -2.5], fov: 72 },
     ],
     lines: [
-      { at: 0.7, duration: 2.9, text: 'Four relays around the observation booth. Read the desk log.', speaker: 'caption' },
+      { at: 0.7, duration: 2.9, text: 'Four relays around the observation booth. One minute is missing from the tape.', speaker: 'caption' },
       { at: 4.2, duration: 2.8, text: 'The person in the photograph looks familiar.', speaker: 'caption' },
     ],
     glitches: [
-      { at: 4.4, type: 'env', strength: 0.56, duration: 0.85 },
+      { at: 4.4, type: 'env', strength: 0.52, duration: 0.85 },
     ],
     showTitleCardAt: [5.4, 7.4],
   },
 
-  ch4_intro: {
-    id: 'ch4_intro',
-    chapter: 4,
-    kicker: 'CHAPTER 04',
+  ch5_intro: {
+    id: 'ch5_intro',
+    chapter: 5,
+    kicker: 'CHAPTER 05',
     title: 'THE WAITING ROOM',
     duration: 7.0,
     musicCue: 'warm',
@@ -177,18 +202,18 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
     ],
     lines: [
       { at: 0.8, duration: 2.8, text: 'Visiting hours ended hours ago…', speaker: 'voice' },
-      { at: 3.8, duration: 2.8, text: 'Someone sat through the night waiting for you.', speaker: 'caption' },
+      { at: 3.8, duration: 2.8, text: 'Between the flickering frames, someone stayed through the night.', speaker: 'caption' },
     ],
     glitches: [
-      { at: 3.2, type: 'temporal', strength: 0.45, duration: 0.65 },
+      { at: 3.2, type: 'temporal', strength: 0.44, duration: 0.65 },
     ],
     showTitleCardAt: [4.9, 6.8],
   },
 
-  ch5_intro: {
-    id: 'ch5_intro',
-    chapter: 5,
-    kicker: 'CHAPTER 05',
+  ch6_intro: {
+    id: 'ch6_intro',
+    chapter: 6,
+    kicker: 'CHAPTER 06',
     title: 'THE FAMILIAR PLACE',
     duration: 7.8,
     musicCue: 'warm',
@@ -200,25 +225,49 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
       { t: 7.8, pos: [0.0, 1.65, 6.2], target: [0.0, 1.35, -2.2], fov: 72 },
     ],
     lines: [
-      { at: 0.7, duration: 3.0, text: 'Your home. Bedroom, living room, kitchen — all stitched together.', speaker: 'caption' },
+      { at: 0.7, duration: 3.0, text: 'Your home. Bedroom, living room, kitchen — all stitched around a table for three.', speaker: 'caption' },
       { at: 4.1, duration: 2.9, text: 'I never stopped leaving the lamp on for you.', speaker: 'voice' },
     ],
     glitches: [
-      { at: 4.3, type: 'env', strength: 0.65, duration: 0.75 },
+      { at: 4.3, type: 'env', strength: 0.6, duration: 0.75 },
     ],
     showTitleCardAt: [5.5, 7.6],
   },
 
-  ch6_intro: {
-    id: 'ch6_intro',
-    chapter: 6,
-    kicker: 'CHAPTER 06',
-    title: 'WARD 04 — RETURN',
+  ch7_intro: {
+    id: 'ch7_intro',
+    chapter: 7,
+    kicker: 'CHAPTER 07',
+    title: 'THE OBSERVATION WING',
+    duration: 7.4,
+    musicCue: 'discovery',
+    forceEnvFlipAt: [3.6, 5.0],
+    keyframes: [
+      { t: 0.0, pos: [-4.4, 2.35, 5.2], target: [0.0, 1.5, -1.6], fov: 66 },
+      { t: 2.6, pos: [3.8, 2.0, 1.8], target: [-1.2, 1.6, -2.8], fov: 62 },
+      { t: 5.0, pos: [0.0, 2.8, -1.2], target: [0.0, 1.4, -6.2], fov: 64 },
+      { t: 7.4, pos: [0.0, 1.65, 6.0], target: [0.0, 1.5, -2.6], fov: 72 },
+    ],
+    lines: [
+      { at: 0.7, duration: 3.0, text: 'Walls stand out of order until the three perspectives agree.', speaker: 'caption' },
+      { at: 4.0, duration: 2.9, text: 'We\'re almost back in the same room.', speaker: 'voice' },
+    ],
+    glitches: [
+      { at: 3.6, type: 'spatial', strength: 0.56, duration: 0.75 },
+    ],
+    showTitleCardAt: [5.1, 7.2],
+  },
+
+  ch8_intro: {
+    id: 'ch8_intro',
+    chapter: 8,
+    kicker: 'CHAPTER 08',
+    title: 'WARD 04',
     duration: 7.6,
     musicCue: 'discovery',
     keyframes: [
       { t: 0.0, pos: [-2.4, 3.8, 0.8], target: [0.0, 1.15, 5.2], fov: 64 },
-      { t: 2.8, pos: [2.1, 1.75, 2.6], target: [0.72, 0.78, 4.20], fov: 56 },
+      { t: 2.8, pos: [2.1, 1.75, 2.6], target: [-0.20, 0.78, 4.38], fov: 56 },
       { t: 5.4, pos: [-1.4, 1.85, -0.5], target: [-2.35, 0.3, -2.15], fov: 68 },
       { t: 7.6, pos: [0.0, 1.65, 1.9], target: [0.0, 1.55, -5.2], fov: 72 },
     ],
@@ -234,7 +283,7 @@ export const CUTSCENES: Record<CutsceneId, CutsceneDef> = {
 
   ending: {
     id: 'ending',
-    chapter: 6,
+    chapter: 8,
     kicker: 'EPILOGUE',
     title: 'TOGETHER AGAIN',
     duration: 12.0,

@@ -187,7 +187,9 @@ export function FlickerPointLight({
   return <pointLight ref={ref} position={position} intensity={baseIntensity} distance={distance} decay={2} color={color} />
 }
 
-/** Crisp floating diegetic CanvasTexture number/label badge (used on Archive relays 01/02/03). */
+const _diegeticLabelCache = new Map<string, { tex: THREE.CanvasTexture; scaleW: number; scaleH: number }>()
+
+/** Crisp floating diegetic CanvasTexture number/label badge (auto-sized so longer labels never clip). */
 export function DiegeticLabel({
   text,
   position,
@@ -197,32 +199,60 @@ export function DiegeticLabel({
   position: Vec3
   active?: boolean
 }) {
-  const tex = useMemo(() => {
+  const { tex, scaleW, scaleH } = useMemo(() => {
+    const clean = text.trim()
+    const key = `${clean}|${active ? 1 : 0}`
+    const cached = _diegeticLabelCache.get(key)
+    if (cached) return cached
+
+    const isShort = clean.length <= 2
+    const h = 128
+    let fontSize = isShort ? 64 : 50
+    let w = 128
+
+    // Measure text width dynamically so labels like "DOOR A", "FUSE PANEL", "BAL", "0/4" never clip
+    const measureCv = document.createElement('canvas')
+    const mctx = measureCv.getContext('2d')
+    if (mctx && !isShort) {
+      mctx.font = `bold ${fontSize}px monospace`
+      let tw = mctx.measureText(clean).width
+      while (tw > 460 && fontSize > 28) {
+        fontSize -= 2
+        mctx.font = `bold ${fontSize}px monospace`
+        tw = mctx.measureText(clean).width
+      }
+      w = Math.min(540, Math.max(192, Math.ceil(tw + 64)))
+    }
+
     const cv = document.createElement('canvas')
-    cv.width = 128
-    cv.height = 128
+    cv.width = w
+    cv.height = h
     const ctx = cv.getContext('2d')
     if (ctx) {
       ctx.fillStyle = active ? 'rgba(26,72,72,0.92)' : 'rgba(24,28,32,0.88)'
-      ctx.fillRect(8, 8, 112, 112)
+      ctx.fillRect(8, 8, w - 16, h - 16)
       ctx.strokeStyle = active ? '#7ef0e4' : '#e09a4e'
       ctx.lineWidth = 6
-      ctx.strokeRect(8, 8, 112, 112)
+      ctx.strokeRect(8, 8, w - 16, h - 16)
       ctx.fillStyle = active ? '#b6fff6' : '#f2be78'
-      ctx.font = 'bold 64px monospace'
+      ctx.font = `bold ${fontSize}px monospace`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
-      ctx.fillText(text, 64, 66)
+      ctx.fillText(clean, w * 0.5, h * 0.5 + 2, w - 36)
     }
     const t = new THREE.CanvasTexture(cv)
     t.colorSpace = THREE.SRGBColorSpace
-    return t
+    t.needsUpdate = true
+
+    const scaleH = isShort ? 0.34 : 0.24
+    const scaleW = scaleH * (w / h)
+    const entry = { tex: t, scaleW, scaleH }
+    _diegeticLabelCache.set(key, entry)
+    return entry
   }, [text, active])
 
-  useEffect(() => () => tex.dispose(), [tex])
-
   return (
-    <sprite position={position} scale={[0.34, 0.34, 1]}>
+    <sprite position={position} scale={[scaleW, scaleH, 1]}>
       <spriteMaterial map={tex} transparent depthWrite={false} />
     </sprite>
   )
